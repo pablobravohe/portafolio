@@ -149,7 +149,7 @@ const SITE={
   name:"Pablo Bravo",
   email:"tu-correo@gmail.com",          // ← tu correo
   instagram:"https://instagram.com/",   // ← tu Instagram
-  photo:"",                             // ← ruta a tu foto de fondo, ej: "img/retrato.jpg"
+  photo:"img/IMG_5294.JPG.jpeg",                             // ← ruta a tu foto de fondo, ej: "img/retrato.jpg"
   role:{es:"Director de arte · Diseñador gráfico",en:"Art director · Graphic designer"}
 };
 const T={
@@ -170,29 +170,30 @@ const T={
 };
 const CV=[["2025","Proyecto de ejemplo","Sample project"],["2024","Estudio / Cliente","Studio / Client"],["2023","Freelance","Freelance"],["2022","Formación","Education"]];
 
-/* Proyectos de ejemplo: cambia título, año, herramientas, texto, colores y luego imágenes reales */
+/* Proyectos: [título, cliente, tipo ES, tipo EN, herramientas, n° de imagen, descripción, formato] */
+const DS={
+ m:{es:"Pieza para redes sociales: composición, retoque y tipografía para comunicar el producto con fuerza.",en:"Social media piece: composition, retouching and typography to communicate the product with impact."},
+ f:{es:"Gráfica para las redes de Futuro FC durante la temporada 2026 de Tercera A: retoque de jugadores, composición y tipografía.",en:"Social graphic for Futuro FC during the 2026 Tercera A season: player retouching, composition and typography."},
+ c:{es:"Portada con fotografía en vivo, tratamiento de color y tipografía.",en:"Cover with live photography, colour grading and typography."}
+};
 const P=[
- {t:"Portada álbum",y:2025,tools:["Ps","Ai"],c:["#1d1d1f","#e63946"],k:"Diseño de portada",ke:"Cover design"},
- {t:"Visuales en vivo",y:2025,tools:["Ae","Pr"],c:["#0b0b0b","#f1f1f1"],k:"Visuales para escenario",ke:"Stage visuals"},
- {t:"Gira 2024",y:2024,tools:["Ps","Ai"],c:["#283618","#fefae0"],k:"Key visual de gira",ke:"Tour key visual"},
- {t:"Merch",y:2024,tools:["Ai"],c:["#f4f1de","#3d405b"],k:"Línea de ropa",ke:"Apparel line"},
- {t:"Etiqueta vino",y:2024,tools:["Ai","Ps"],c:["#5e0b15","#d9bbb0"],k:"Packaging",ke:"Packaging"},
- {t:"Videoclip",y:2024,tools:["Pr","Ae"],c:["#14213d","#fca311"],k:"Edición y color",ke:"Edit & color"},
- {t:"Identidad café",y:2023,tools:["Ai"],c:["#bc6c25","#fefae0"],k:"Identidad visual",ke:"Visual identity"},
- {t:"Fotos retrato",y:2023,tools:["Ps"],c:["#adb5bd","#212529"],k:"Fotografía",ke:"Photography"},
- {t:"Single",y:2023,tools:["Ps"],c:["#ff006e","#3a0ca3"],k:"Portada single",ke:"Single cover"},
- {t:"Festival",y:2023,tools:["Ai","Ae"],c:["#ffbe0b","#fb5607"],k:"Afiches y motion",ke:"Posters & motion"},
- {t:"Tipografía",y:2022,tools:["Ai"],c:["#ffffff","#000000"],k:"Fuente display",ke:"Display typeface"},
- {t:"Editorial",y:2022,tools:["Ps","Ai"],c:["#e9edc9","#606c38"],k:"Revista",ke:"Magazine"},
- {t:"Lyric video",y:2022,tools:["Ae"],c:["#7209b7","#4cc9f0"],k:"Animación",ke:"Animation"},
- {t:"Lookbook",y:2022,tools:["Ps","Pr"],c:["#d4a373","#262626"],k:"Moda",ke:"Fashion"},
- {t:"Afiche",y:2021,tools:["Ps"],c:["#023047","#ffb703"],k:"Afiche",ke:"Poster"},
- {t:"Logotipos",y:2021,tools:["Ai"],c:["#2b2d42","#ef233c"],k:"Logofolio",ke:"Logofolio"},
- {t:"Fanzine",y:2021,tools:["Ps","Ai"],c:["#f72585","#fdfdfd"],k:"Publicación",ke:"Publication"},
- {t:"Documental",y:2020,tools:["Pr"],c:["#3c3c3c","#c9ada7"],k:"Montaje",ke:"Editing"}
-];
-P.forEach(p=>{p.d={es:"Descripción de ejemplo del proyecto: el encargo, la idea y el resultado. Cambia este texto por el real y agrega tus imágenes.",
-  en:"Sample project description: the brief, the idea and the result. Replace this text with the real one and add your images."};p.imgs=[]});
+ ["MIR360E","Marani · DB Store","Lanzamiento de producto","Product launch","Ps Ai","01","m"],
+ ["Unboxing MIR880F","Marani · DB Store","Portada de video","Video cover","Ps Ai","02","m"],
+ ["Sire en DB Store","Sire · DB Store","Lanzamiento de marca","Brand launch","Ps","17","m"],
+ ["RG Store","RG Music","Lanzamiento tienda online","Online store launch","Ps Ai","07","m"],
+ ["Del sonido a la experiencia","RG Music","Portada de serie de video","Video series cover","Ps Ai","10","m"],
+ ["Es el tiempo","Jorge Bravo","Portada de single (Live)","Single cover (Live)","Ps","08","c"],
+ ["KYA","KYA","Key visual 3D","3D key visual","Ps","15","m"],
+ ["Feliz Navidad","KYA","Campaña de Navidad","Christmas campaign","Ps","16","m"],
+ ["Black Friday","KYA","Campaña Black Friday","Black Friday campaign","Ps","18","m","4/5"],
+ ["Partido vs Naval","Futuro FC","Previa de partido","Match preview","Ps","06","f"],
+ ["Comenzó el partido","Futuro FC","Historia en vivo","Live story","Ps","04","f"],
+ ["Titulares","Futuro FC","Formación inicial","Starting line-up","Ps","05","f"],
+ ["Naval 0–0 Futuro","Futuro FC","Resultado","Final score","Ps","14","f"],
+ ["Primer partido en casa","Futuro FC","Previa de partido","Match preview","Ps","11","f"],
+ ["Rugir al León","Futuro FC","Campaña de camiseta","Jersey campaign","Ps","12","f"],
+ ["vs Quintero Unido","Futuro FC","Previa de partido","Match preview","Ps","13","f"]
+].map(a=>({t:a[0],cl:a[1],k:a[2],ke:a[3],tools:a[4].split(' '),imgs:['img/grafica-'+a[5]+'.jpg'],d:DS[a[6]],ar:a[7],y:2026,c:['#222','#888']}));
 
 /* ========= MOTOR ========= */
 let L=(localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en'));
@@ -270,9 +271,9 @@ function closeWin(id){if(wins[id]){wins[id].remove();delete wins[id];markDock()}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const top=Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top.dataset.id)}});
 
 function openProject(i){
-  const p=P[i];const imgs=p.imgs&&p.imgs.length?p.imgs.map(s=>`<div class="im"><img src="${esc(s)}" alt="" style="width:100%;display:block"></div>`).join('')
+  const p=P[i];const imgs=p.imgs&&p.imgs.length?p.imgs.map(s=>`<div class="im"><img src="${esc(s)}" alt="" style="width:100%;display:block${p.ar?';aspect-ratio:'+p.ar+';object-fit:cover':''}"></div>`).join('')
     :[0,1,2].map(n=>`<div class="im">${wide(p,i,n)}</div>`).join('');
-  openWin('p'+i,p.t,`<div class="proj"><h2>${esc(p.t)}</h2><div class="meta"><b>${p.y}</b><b>${esc(L==='es'?p.k:p.ke)}</b>${p.tools.map(t=>`<b>${t}</b>`).join('')}</div><p>${esc(p.d[L])}</p><div class="gal">${imgs}</div></div>`,640,600);
+  openWin('p'+i,p.t,`<div class="proj"><h2>${esc(p.t)}</h2><div class="meta">${p.cl?`<b>${esc(p.cl)}</b>`:''}<b>${p.y}</b><b>${esc(L==='es'?p.k:p.ke)}</b>${p.tools.map(t=>`<b>${t}</b>`).join('')}</div><p>${esc(p.d[L])}</p><div class="gal">${imgs}</div></div>`,640,600);
 }
 function listWin(id,title,list){
   const html=list.length?`<div class="grid">${list.map(i=>`<button data-i="${i}"><div class="th">${thumb(P[i],i)}</div><span>${esc(P[i].t)}</span></button>`).join('')}</div>`:`<div class="empty">${T[L].none}</div>`;
