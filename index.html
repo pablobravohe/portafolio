@@ -72,6 +72,7 @@ button{font:inherit;color:inherit}
 .gal .im{border-radius:8px;overflow:hidden;background:#ddd}
 .gal .im:first-child{grid-column:1/-1}
 .gal svg{display:block;width:100%;height:auto}
+.gal.g2{align-items:start}.gal.g2 .im:first-child{grid-column:auto}
 
 /* notas */
 .notes{display:flex;height:100%;min-height:420px}
@@ -220,7 +221,19 @@ const FOLDERS={"Futuro FC":"Futuro FC","RG Music":"RG Music","Marani · DB Store
 const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
-function openItem(d){d.folder?listWin('f-'+d.t,d.t,d.list):openProject(d.i)}
+function openItem(d){d.folder?openGroup(d):openProject(d.i)}
+const GD={
+ "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados y campañas.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results and campaigns."},
+ "RG Music":{es:"Piezas para RG Music: lanzamiento de RG Store y la serie de video Del sonido a la experiencia.",en:"Pieces for RG Music: the RG Store launch and the video series Del sonido a la experiencia."},
+ "DB Store · KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
+};
+function openGroup(d){
+  const ps=d.list.map(i=>P[i]);const tools=[...new Set(ps.flatMap(p=>p.tools))];const cls=[...new Set(ps.map(p=>p.cl))];
+  const chip=x=>'<b>'+esc(x)+'</b>';
+  const imgs=ps.map(p=>'<div class="im"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy" style="width:100%;display:block'+(p.ar?';aspect-ratio:'+p.ar+';object-fit:cover':'')+'"></div>').join('');
+  const desc=GD[d.t]?GD[d.t][L]:ps[0].d[L];
+  openWin('g-'+d.t,d.t,'<div class="proj"><h2>'+esc(d.t)+'</h2><div class="meta">'+cls.map(chip).join('')+chip('2026')+chip(ps.length+(L==='es'?' piezas':' pieces'))+tools.map(chip).join('')+'</div><p>'+esc(desc)+'</p><div class="gal g2">'+imgs+'</div></div>',780,640);
+}
 function layout(){
   const m=matchMedia('(max-width:700px)').matches, desk=$('#desk');
   desk.classList.toggle('grid-m',m);
@@ -238,8 +251,8 @@ function layout(){
 function buildDesk(){
   items();const desk=$('#desk');desk.innerHTML='';
   D.forEach(d=>{
-    const el=document.createElement('div');el.className='ico'+(d.folder?' folder':'');el.tabIndex=0;
-    el.innerHTML='<div class="th">'+(d.folder?FOLDER_SVG:thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    const el=document.createElement('div');el.className='ico';el.tabIndex=0;
+    el.innerHTML='<div class="th">'+(d.folder?thumb(P[d.list[0]],d.list[0]):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
     d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
