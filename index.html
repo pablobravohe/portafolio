@@ -38,6 +38,8 @@ button{font:inherit;color:inherit}
 .ico:hover .th{transform:scale(1.06)}
 .ico span{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.15;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);padding:1px 4px;border-radius:3px}
 .ico.sel span{background:var(--accent);text-shadow:none}
+.ico.folder .th{background:none;box-shadow:none;border-radius:0;overflow:visible;width:72px;height:60px}
+.ico.folder .th svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.28))}
 
 /* dock */
 #dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:8px;padding:8px 10px;border-radius:20px;background:rgba(255,255,255,.38);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:4000;max-width:calc(100vw - 16px)}
@@ -213,27 +215,32 @@ function cover(p,i,label){ // portada provisoria generada
 function wide(p,i,n){const [a,b]=p.c;return `<svg viewBox="0 0 160 ${n?100:90}" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="100" fill="${n%2?b:a}"/><circle cx="${40+n*30}" cy="50" r="${22+n*4}" fill="${n%2?a:b}" opacity=".85"/><text x="10" y="${n?90:80}" font-family="system-ui,-apple-system,sans-serif" font-size="7" font-weight="700" fill="${n%2?a:b}" opacity=".7">${L==='es'?'IMAGEN':'IMAGE'} ${n+1}</text></svg>`}
 const thumb=(p,i)=>p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:cover(p,i,false);
 
-/* íconos del escritorio: posiciones en nube */
+/* íconos del escritorio: posiciones en nube. Los proyectos de un cliente en FOLDERS se agrupan en una carpeta */
+const FOLDERS={"Futuro FC":"Futuro FC"};
+const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
+let D=[];
+function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
+function openItem(d){d.folder?listWin('f-'+d.t,d.t,d.list):openProject(d.i)}
 function layout(){
   const m=matchMedia('(max-width:700px)').matches, desk=$('#desk');
   desk.classList.toggle('grid-m',m);
   if(m)return;
   const W=desk.clientWidth,H=desk.clientHeight-90;
   let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  P.forEach((p,i)=>{
-    if(p._moved)return;
-    const ang=i*2.399963, r=Math.sqrt((i+.6)/P.length);
+  D.forEach((d,i)=>{
+    if(d._moved)return;
+    const ang=i*2.399963, r=Math.sqrt((i+.6)/D.length);
     const x=.5+Math.cos(ang)*r*.40+(rnd()-.5)*.05, y=.47+Math.sin(ang)*r*.36+(rnd()-.5)*.05;
-    p.el.style.left=Math.round(Math.min(Math.max(x,.06),.94)*W)+'px';
-    p.el.style.top=Math.round(Math.min(Math.max(y,.08),.92)*H+10)+'px';
+    d.el.style.left=Math.round(Math.min(Math.max(x,.06),.94)*W)+'px';
+    d.el.style.top=Math.round(Math.min(Math.max(y,.08),.92)*H+10)+'px';
   });
 }
 function buildDesk(){
-  const desk=$('#desk');desk.innerHTML='';
-  P.forEach((p,i)=>{
-    const el=document.createElement('div');el.className='ico';el.tabIndex=0;
-    el.innerHTML=`<div class="th">${thumb(p,i)}</div><span>${esc(p.t)}</span>`;
-    p.el=el;desk.appendChild(el);
+  items();const desk=$('#desk');desk.innerHTML='';
+  D.forEach(d=>{
+    const el=document.createElement('div');el.className='ico'+(d.folder?' folder':'');el.tabIndex=0;
+    el.innerHTML='<div class="th">'+(d.folder?FOLDER_SVG:thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
       if(desk.classList.contains('grid-m'))return;
@@ -241,10 +248,10 @@ function buildDesk(){
       el.setPointerCapture(e.pointerId);document.querySelectorAll('.ico.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');el.style.zIndex=++zTop;
     });
     el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
-      if(moved){el.style.left=ox+dx+'px';el.style.top=oy+dy+'px';p._moved=true}});
-    el.addEventListener('pointerup',()=>{if(down&&!moved)openProject(i);down=false});
-    el.addEventListener('keydown',e=>{if(e.key==='Enter')openProject(i)});
-    el.addEventListener('click',()=>{if(desk.classList.contains('grid-m'))openProject(i)});
+      if(moved){el.style.left=ox+dx+'px';el.style.top=oy+dy+'px';d._moved=true}});
+    el.addEventListener('pointerup',()=>{if(down&&!moved)openItem(d);down=false});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter')openItem(d)});
+    el.addEventListener('click',()=>{if(desk.classList.contains('grid-m'))openItem(d)});
   });
   layout();
 }
