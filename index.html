@@ -31,18 +31,18 @@ button{font:inherit;color:inherit}
 
 /* escritorio */
 #desk{position:fixed;inset:30px 0 0 0}
-.ico{position:absolute;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transform:translate(-50%,-50%)}
+.ico{position:absolute;width:124px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transform:translate(-50%,-50%)}
 .ico:active{cursor:grabbing}
-.ico .th{width:64px;height:64px;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.2);overflow:hidden;background:#ccc;transition:transform .15s}
+.ico .th{width:96px;height:96px;border-radius:5px;box-shadow:0 6px 16px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.2);overflow:hidden;background:#ccc;transition:transform .15s}
 .ico .th svg{display:block;width:100%;height:100%}
 .ico:hover .th{transform:scale(1.06)}
-.ico span{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.15;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);padding:1px 4px;border-radius:3px}
+.ico span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.15;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);padding:1px 4px;border-radius:3px}
 .ico.sel span{background:var(--accent);text-shadow:none}
 .ico.folder .th{background:none;box-shadow:none;border-radius:0;overflow:visible;width:72px;height:60px}
 .ico.folder .th svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.28))}
 
 /* dock */
-#dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:8px;padding:8px 10px;border-radius:20px;background:rgba(255,255,255,.38);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:4000;max-width:calc(100vw - 16px)}
+#dock{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:8px;padding:8px 10px;border-radius:20px;background:rgba(255,255,255,.38);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:4000;max-width:calc(100vw - 16px)}
 #dock .sep{width:1px;align-self:stretch;margin:4px 2px;background:rgba(0,0,0,.15)}
 .app{position:relative;width:50px;height:50px;border:0;padding:0;background:none;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.6,.6,1),width .18s,height .18s;flex:none}
 .app svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
@@ -117,8 +117,9 @@ button{font:inherit;color:inherit}
   #menubar .hide-m{display:none}
   #desk{overflow-y:auto;overflow-x:hidden;bottom:88px;-webkit-overflow-scrolling:touch}
   #desk.grid-m{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 6px;padding:22px 10px 30px;align-content:start}
+  #desk.grid-m .ico .th{width:84px;height:84px}
   #desk.grid-m .ico{position:static;transform:none;width:auto;cursor:pointer;touch-action:auto}
-  #dock{gap:6px;padding:7px 8px;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  #dock{bottom:12px;gap:6px;padding:7px 8px;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
   #dock::-webkit-scrollbar{display:none}
   .app{width:44px;height:44px}
   .app:hover{transform:none}
