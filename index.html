@@ -48,8 +48,8 @@ button{font:inherit;color:inherit}
 .app img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
 .app .icw{display:block;width:100%;height:100%;overflow:hidden;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
 .app .icw img{filter:none}
-.app .icw.ai{border-radius:19%}
-.app .icw.ai img{width:129.8%;height:129.8%;max-width:none;margin:-19.3% 0 0 -14.9%}
+.app .icw.ic-ai{border-radius:19%}
+.app .icw.ic-ai img{width:129.8%;height:129.8%;max-width:none;margin:-19.3% 0 0 -14.9%}
 .app svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
 .app:hover{transform:translateY(-10px) scale(1.18)}
 .app .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);background:rgba(30,30,30,.86);color:#fff;font-size:12px;font-weight:500;padding:4px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
@@ -393,7 +393,7 @@ function buildDock(){
   const d=$('#dock');d.innerHTML='';
   DOCK.forEach(a=>{if(a==='|'){const s=document.createElement('span');s.className='sep';d.appendChild(s);return}
     const b=document.createElement('button');b.className='app';b.dataset.k=a.k;b.setAttribute('aria-label',a.n[L]);
-    b.innerHTML=(IMGI[a.k]?'<span class="icw '+a.k+'"><img src="img/icons/'+IMGI[a.k]+'" alt=""></span>':ICON[a.k])+`<span class="tip">${a.n[L]}</span>`;b.onclick=a.go;d.appendChild(b)});
+    b.innerHTML=(IMGI[a.k]?'<span class="icw ic-'+a.k+'"><img src="img/icons/'+IMGI[a.k]+'" alt=""></span>':ICON[a.k])+`<span class="tip">${a.n[L]}</span>`;b.onclick=a.go;d.appendChild(b)});
   markDock();
 }
 function markDock(){const map={ae:'ae',ps:'ps',pr:'pr',ai:'ai',err:'err',notes:'notes',photos:'photos',mc:'mc'};
