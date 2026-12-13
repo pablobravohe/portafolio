@@ -384,7 +384,7 @@ const DOCK=[
   {k:'mc',n:{es:'Bloques',en:'Blocks'},go:openBlocks}
 ];
 /* íconos del dock con imagen (img/icons); los demás usan el dibujo */
-const IMGI={ig:'instagram',mail:'gmail',mc:'minecraft'};
+const IMGI={notes:'notes',photos:'photos',ig:'instagram',mail:'gmail',mc:'minecraft'};
 function buildDock(){
   const d=$('#dock');d.innerHTML='';
   DOCK.forEach(a=>{if(a==='|'){const s=document.createElement('span');s.className='sep';d.appendChild(s);return}
