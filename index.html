@@ -45,6 +45,7 @@ button{font:inherit;color:inherit}
 #dock{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:8px;padding:8px 10px;border-radius:20px;background:rgba(255,255,255,.38);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:4000;max-width:calc(100vw - 16px)}
 #dock .sep{width:1px;align-self:stretch;margin:4px 2px;background:rgba(0,0,0,.15)}
 .app{position:relative;width:50px;height:50px;border:0;padding:0;background:none;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.6,.6,1),width .18s,height .18s;flex:none}
+.app img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
 .app svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
 .app:hover{transform:translateY(-10px) scale(1.18)}
 .app .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);background:rgba(30,30,30,.86);color:#fff;font-size:12px;font-weight:500;padding:4px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
@@ -382,11 +383,13 @@ const DOCK=[
   '|',
   {k:'mc',n:{es:'Bloques',en:'Blocks'},go:openBlocks}
 ];
+/* íconos del dock con imagen (img/icons); los demás usan el dibujo */
+const IMGI={ig:'instagram',mail:'gmail',mc:'minecraft'};
 function buildDock(){
   const d=$('#dock');d.innerHTML='';
   DOCK.forEach(a=>{if(a==='|'){const s=document.createElement('span');s.className='sep';d.appendChild(s);return}
     const b=document.createElement('button');b.className='app';b.dataset.k=a.k;b.setAttribute('aria-label',a.n[L]);
-    b.innerHTML=ICON[a.k]+`<span class="tip">${a.n[L]}</span>`;b.onclick=a.go;d.appendChild(b)});
+    b.innerHTML=(IMGI[a.k]?'<img src="img/icons/'+IMGI[a.k]+'.png" alt="">':ICON[a.k])+`<span class="tip">${a.n[L]}</span>`;b.onclick=a.go;d.appendChild(b)});
   markDock();
 }
 function markDock(){const map={ae:'ae',ps:'ps',pr:'pr',ai:'ai',err:'err',notes:'notes',photos:'photos',mc:'mc'};
