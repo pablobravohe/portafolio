@@ -72,7 +72,8 @@ button{font:inherit;color:inherit}
 .gal .im{border-radius:8px;overflow:hidden;background:#ddd}
 .gal .im:first-child{grid-column:1/-1}
 .gal svg{display:block;width:100%;height:auto}
-.gal.g2{align-items:start}.gal.g2 .im:first-child{grid-column:auto}
+.gal.g2{display:block;columns:2;column-gap:10px}.gal.g2 .im{break-inside:avoid;margin-bottom:10px}
+@media(max-width:700px){.gal.g2{columns:1}}
 
 /* notas */
 .notes{display:flex;height:100%;min-height:420px}
