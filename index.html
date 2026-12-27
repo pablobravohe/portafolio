@@ -360,7 +360,7 @@ P.push({t:'Su imagen',cl:'AIMAGEN',k:'Video de marca',ke:'Brand film',tools:['Pr
  ['Fecha Sesión 01','Pieza para redes','Social media piece','9/16',['img/home-afiche-01.jpg']],
  ['Fecha Sesión 02','Pieza para redes','Social media piece','9/16',['img/home-afiche-02.jpg']]
 ].forEach(a=>P.push({t:a[0],cl:'Pablo Bravo · Wladimir Aranda',k:a[1],ke:a[2],ar:a[3],imgs:a[4],tools:[],y:2026,c:['#222','#888'],...a[5],
-  e:{es:['Año: 2026','Proyecto propio, junto a Wladimir Aranda'],en:['Year: 2026','Own project, with Wladimir Aranda']},
+  e:{es:['Año: 2026','Proyecto propio, junto a Wladimir Aranda','Mi parte: línea gráfica, diseños, edición de video y color. Todo, excepto la cámara'],en:['Year: 2026','Own project, with Wladimir Aranda','My role: visual identity, designs, video editing and color. Everything except camera']},
   d:{es:'Parte de Home Sessions, proyecto musical de Pablo Bravo junto a Wladimir Aranda.',en:'Part of Home Sessions, a music project by Pablo Bravo with Wladimir Aranda.'}}));
 
 /* ========= MOTOR ========= */
@@ -415,7 +415,7 @@ const GD={
 };
 function openGroup(d){
   const ps=d.list.map(i=>P[i]),u=a=>[...new Set(a)];
-  const w=infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(P[cov(d)],cov(d)),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),b:gallery(d.list)});
+  const w=infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(P[cov(d)],cov(d)),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),e:u(ps.map(p=>JSON.stringify(p.e))).length===1&&ps[0].e&&ps[0].e[L],b:gallery(d.list)});
   w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openProject(+b.dataset.i));
 }
 function layout(){
