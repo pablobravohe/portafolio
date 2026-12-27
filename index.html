@@ -195,6 +195,15 @@ button.pc{cursor:zoom-in}.pc img{display:block;width:100%;height:100%;object-fit
 .fr{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,0,0,.55)}
 .play::after{content:"";position:absolute;left:18px;top:14px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#fff}
+.cap{margin:0 0 8px;color:#6b6b6b}.car+.cap{margin-top:18px}
+.car{position:relative;max-width:calc(56vh*.8);margin:0 auto}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#dcd7d6;overscroll-behavior-x:contain}.trk::-webkit-scrollbar{display:none}
+.trk:focus-visible{outline:2px solid #0a84ff;outline-offset:3px}
+.sl{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:center;scroll-snap-stop:always}.sl img,.sl video{display:block;width:100%;height:100%;object-fit:cover}
+.car .ar{position:absolute;top:calc(50% - 26px);width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;padding:0}.car .ar[hidden]{display:none}
+.car .ar::before{content:"";position:absolute;inset:-6px}.car .ar::after{content:"";position:absolute;left:12px;top:12px;width:7px;height:7px;border:solid #222;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:-2px}.car .pv0{left:8px}.car .pv0::after{transform:rotate(-135deg);margin-left:1px}.car .nx{right:8px}
+.car .cn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;pointer-events:none}
+.car .dt{display:flex;justify-content:center;gap:5px;padding-top:10px}.car .dt i{width:6px;height:6px;border-radius:50%;background:#bdb7b5}.car .dt i.on{background:#0a55d0}
 .inf .ty a{color:#0a55d0}
 .icw.ic-bin,.icw.ic-bin2,#dock .icw.ic-bin{overflow:visible}.icw.ic-bin img,.icw.ic-bin2 img{object-fit:contain}
 .inf .fl{list-style:none;margin:0;padding:0;background:#fff}.inf .fl li{display:flex;justify-content:space-between;gap:12px;padding:7px 8px}.inf .fl li:nth-child(even){background:#f5f3f2}.inf .fl span{overflow-wrap:anywhere}.inf .fl i{font-style:normal;color:#6b6b6b;white-space:nowrap}
@@ -319,9 +328,10 @@ P.push({t:'Training Taylor Chile',cl:'RG Store',k:'Video para redes',ke:'Social 
 P.splice(2,0,{t:'Unboxing MIR880F (video)',cl:'Marani · DB Store',k:'Video de producto',ke:'Product video',tools:['Pr'],imgs:[],vid:'img/dbstore-unboxing-mir880f.mp4',at:1.4,ar:'9/16',y:2026,c:['#222','#888'],
   e:{es:['Año: 2026','Mi parte: grabación, edición y todo lo demás'],en:['Year: 2026','My role: filming, editing and everything else']},
   d:{es:'Unboxing del procesador Marani MIR880F para DB Store.',en:'Unboxing of the Marani MIR880F processor for DB Store.'}});
-P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Clip de prédica',en:'Sermon clip'},k:'Edición de video > Color > Subtítulos',ke:'Video editing > Color > Subtitles',tools:['Pr'],imgs:[],vid:'img/jonathan-mendoza.mp4',at:2.2,ar:'9/16',y:2026,c:['#222','#888'],
-  e:{es:['Año: 2026','Mi parte: edición, color, subtítulos y cortes'],en:['Year: 2026','My role: editing, color, subtitles and cuts']},
-  d:{es:'Clip vertical de una prédica de Jonathan Mendoza, editado para redes sociales.',en:'Vertical clip of a sermon by Jonathan Mendoza, edited for social media.'}});
+P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Carrusel y clip de prédica',en:'Carousel and sermon clip'},k:'Carrusel > Edición de video > Color > Subtítulos',ke:'Carousel > Video editing > Color > Subtitles',
+  car:{t:'Presionados pero no quebrantados',f:[1,2,3,4,5,6,7].map(n=>'img/jonathan-carrusel-'+n+(n===5?'.mp4':'.jpg'))},tools:['Pr'],imgs:[],vid:'img/jonathan-mendoza.mp4',at:2.2,ar:'9/16',y:2026,c:['#222','#888'],
+  e:{es:['Año: 2026','Mi parte en el clip: edición, color, subtítulos y cortes'],en:['Year: 2026','My role in the clip: editing, color, subtitles and cuts']},
+  d:{es:'Carrusel "Presionados pero no quebrantados" y clip vertical de una prédica del pastor Jonathan Mendoza, para redes sociales.',en:'"Presionados pero no quebrantados" carousel and vertical clip of a sermon by pastor Jonathan Mendoza, for social media.'}});
 P.push({t:'BezaClub',cl:'BezaClub',s:{es:'Video inmobiliario',en:'Real estate video'},k:'Edición de video > Motion graphics > Color',ke:'Video editing > Motion graphics > Color',tools:['Pr'],imgs:[],vid:'img/bezaclub-01.mp4',at:5.35,ar:'9/16',y:2025,c:['#222','#888'],
   e:{es:['Año: 2025','Mi parte: todo, excepto la filmación'],en:['Year: 2025','My role: everything except filming']},
   d:{es:'Recorrido de una casa en venta, hecho para la productora BezaClub, en Estados Unidos.',en:'Tour of a house for sale, made for the production company BezaClub, in the United States.'}});
@@ -444,7 +454,12 @@ function focus(el){el.style.zIndex=++zTop+3000}
 function closeWin(id){if(wins[id]){wins[id].remove();delete wins[id];markDock()}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const top=Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top.dataset.id)}});
 
-function openProject(i){const p=P[i];infoWin('p'+i,{t:p.t,s:p.s?p.s[L]:p.cl,e:p.e&&p.e[L],th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:gallery([i])})}
+/* carrusel para deslizar: car = {t:título, f:[archivos]} */
+function carousel(c){const es=L==='es';return '<div class="car" role="group" aria-label="'+(es?'Carrusel: ':'Carousel: ')+esc(c.t)+'"><div class="trk" tabindex="0">'+c.f.map((f,n)=>'<div class="sl">'+(f.endsWith('.mp4')?'<video src="'+f+'#t=0.001" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.t)+' '+(n+1)+'/'+c.f.length+'"'+(n>1?' loading="lazy"':'')+' draggable="false">')+'</div>').join('')+'</div><button class="ar pv0" aria-label="'+(es?'Anterior':'Previous')+'"></button><button class="ar nx" aria-label="'+(es?'Siguiente':'Next')+'"></button><b class="cn"></b><div class="dt">'+c.f.map(()=>'<i></i>').join('')+'</div></div>'}
+function initCar(w){const c=$('.car',w);if(!c)return;const k=$('.trk',c),n=k.children.length,now=()=>Math.round(k.scrollLeft/k.clientWidth),go=d=>k.scrollTo({left:(now()+d)*k.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  const up=()=>{const i=now();$('.cn',c).textContent=(i+1)+'/'+n;c.querySelectorAll('.dt i').forEach((d,j)=>d.classList.toggle('on',j===i));$('.pv0',c).hidden=i===0;$('.nx',c).hidden=i===n-1;c.querySelectorAll('video').forEach(v=>{if(v.closest('.sl')!==k.children[i])v.pause()})};
+  $('.pv0',c).onclick=()=>go(-1);$('.nx',c).onclick=()=>go(1);k.addEventListener('scroll',up,{passive:true});k.addEventListener('keydown',e=>{if(e.target===k&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});up()}
+function openProject(i){const p=P[i];const w=infoWin('p'+i,{t:p.t,s:p.s?p.s[L]:p.cl,e:p.e&&p.e[L],th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:p.car?'<p class="cap">'+(L==='es'?'Carrusel':'Carousel')+'</p>'+carousel(p.car)+'<p class="cap">Clip</p>'+gallery([i]):gallery([i])});initCar(w)}
 function openPhotos(){const t=T[L];infoWin('photos',{t:t.photos,s:t.photosS,th:icon('photos'),b:fotoRows()});
   wins.photos.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=FOTOS[+b.dataset.f];infoWin('foto'+b.dataset.f,{t:f.t[L],s:t.photos,th:'<img src="'+f.src+'" alt="" style="width:100%;height:100%;object-fit:cover">',b:'<div class="pc" style="--r:'+f.r+'"><img src="'+f.src+'" alt="'+esc(f.t[L])+'"></div>'})});
 }
