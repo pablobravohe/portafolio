@@ -188,6 +188,10 @@ button{font:inherit;color:inherit}
 .row{display:flex;gap:10px;margin-bottom:10px}
 .pc{flex:calc(var(--r)*100) 1 0;min-width:0;aspect-ratio:var(--r);padding:0;border:0;border-radius:10px;overflow:hidden;background:#dcd7d6;display:block}
 button.pc{cursor:zoom-in}.pc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}button.pc:hover img{transform:scale(1.03)}
+.pc{position:relative}.pc.solo{max-width:calc(52vh*var(--r));margin:0 auto}.pc video{display:block;width:100%;height:100%;background:#000}
+.fr{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,0,0,.55)}
+.play::after{content:"";position:absolute;left:18px;top:14px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#fff}
 .inf .ty a{color:#0a55d0}
 .icw.ic-bin,.icw.ic-bin2,#dock .icw.ic-bin{overflow:visible}.icw.ic-bin img,.icw.ic-bin2 img{object-fit:contain}
 .inf .fl{list-style:none;margin:0;padding:0;background:#fff}.inf .fl li{display:flex;justify-content:space-between;gap:12px;padding:7px 8px}.inf .fl li:nth-child(even){background:#f5f3f2}.inf .fl span{overflow-wrap:anywhere}.inf .fl i{font-style:normal;color:#6b6b6b;white-space:nowrap}
@@ -305,6 +309,9 @@ const P=[
  ["Rugir al León","Futuro FC","Campaña de camiseta","Jersey campaign","Ps","12","f"],
  ["vs Quintero Unido","Futuro FC","Previa de partido","Match preview","Ps","13","f"]
 ].map(a=>({t:a[0],cl:a[1],k:a[2],ke:a[3],tools:a[4].split(' '),imgs:['img/grafica-'+a[5]+'.jpg'],d:DS[a[6]],ar:a[7],y:2026,c:['#222','#888']}));
+/* Videos: vid = archivo, at = segundo que se usa como portada */
+P.push({t:'Training Taylor Chile',cl:'RG Store',k:'Video para redes',ke:'Social media video',tools:['Pr'],imgs:[],vid:'img/rg-store-taylor.mp4',at:.1,ar:'9/16',y:2026,c:['#222','#888'],
+  d:{es:'Video del Training Taylor Chile con Juan Lopera, para RG Store.',en:'Video of the Taylor Chile training with Juan Lopera, for RG Store.'}});
 
 /* ========= MOTOR ========= */
 let L=(localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en'));
@@ -322,7 +329,8 @@ function cover(p,i,label){ // portada provisoria generada
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="${a}"/>${shapes}${txt}</svg>`;
 }
 function wide(p,i,n){const [a,b]=p.c;return `<svg viewBox="0 0 160 ${n?100:90}" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="100" fill="${n%2?b:a}"/><circle cx="${40+n*30}" cy="50" r="${22+n*4}" fill="${n%2?a:b}" opacity=".85"/><text x="10" y="${n?90:80}" font-family="system-ui,-apple-system,sans-serif" font-size="7" font-weight="700" fill="${n%2?a:b}" opacity=".7">${L==='es'?'IMAGEN':'IMAGE'} ${n+1}</text></svg>`}
-const thumb=(p,i)=>p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:cover(p,i,false);
+const frame=p=>'<video class="fr" src="'+esc(p.vid)+'#t='+(p.at||1)+'" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>';
+const thumb=(p,i)=>p.vid?frame(p):p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:cover(p,i,false);
 
 /* íconos del escritorio: posiciones en nube. Los proyectos de un cliente en FOLDERS se agrupan en una carpeta */
 const FOLDERS={"Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store · KYA","Sire · DB Store":"DB Store · KYA","KYA":"DB Store · KYA"};
@@ -333,7 +341,9 @@ function openItem(d){d.folder?openGroup(d):openProject(d.i)}
 /* galería: cada fila se arma según la forma de las piezas. Horizontales y cuadradas van solas; verticales, acompañadas */
 const TALL=['02','04','07','10','15'];
 const ratio=p=>{if(p.ar)return p.ar.split('/').reduce((a,b)=>a/b);const n=p.imgs[0].match(/(\d+)\.jpg/)[1];return n==='08'?1:TALL.includes(n)?9/16:4/5};
-const pic=(i,go)=>{const p=P[i],r=ratio(p).toFixed(4);return '<'+(go?'button data-i="'+i+'" title="'+esc(p.t)+'"':'div')+' class="pc" style="--r:'+r+'"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"></'+(go?'button':'div')+'>'};
+const pic=(i,go)=>{const p=P[i],r=ratio(p).toFixed(4);
+  if(p.vid)return go?'<button data-i="'+i+'" title="'+esc(p.t)+'" aria-label="'+esc(p.t)+'" class="pc" style="--r:'+r+'">'+frame(p)+'<i class="play"></i></button>':'<div class="pc solo" style="--r:'+r+'"><video src="'+esc(p.vid)+'#t=0.001" controls playsinline preload="metadata" aria-label="'+esc(p.t)+'"></video></div>';
+  return '<'+(go?'button data-i="'+i+'" title="'+esc(p.t)+'"':'div')+' class="pc" style="--r:'+r+'"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"></'+(go?'button':'div')+'>'};
 function gallery(list){
   const F={1:[1],2:[2],3:[1,2],4:[2,2],5:[2,3],6:[2,1,3],7:[2,3,2]},rows=[];let v=[];
   const flush=()=>{while(v.length){const f=F[Math.min(v.length,7)];for(const n of f)rows.push(v.splice(0,n))}};
@@ -344,7 +354,7 @@ function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="in
 const GD={
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados y campañas.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results and campaigns."},
  "RG Music":{es:"Portada para Del sonido a la experiencia, la serie de video de RG Music.",en:"Cover for Del sonido a la experiencia, a video series by RG Music."},
- "RG Store":{es:"Gráfica de lanzamiento de la tienda online de RG Store.",en:"Launch graphic for the RG Store online shop."},
+ "RG Store":{es:"Lanzamiento de la tienda online y video del Training Taylor Chile.",en:"Online store launch and a video of the Taylor Chile training."},
  "DB Store · KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
 };
 function openGroup(d){
