@@ -369,12 +369,11 @@ P.push({t:'Su imagen',cl:'AIMAGEN',k:'Video de marca',ke:'Brand film',tools:['Pr
   e:{es:['Año: 2026','Proyecto propio, junto a Wladimir Aranda','Mi parte: línea gráfica, diseños, edición de video y color. Todo, excepto la cámara'],en:['Year: 2026','Own project, with Wladimir Aranda','My role: visual identity, designs, video editing and color. Everything except camera']},
   d:{es:'Parte de Home Sessions, proyecto musical de Pablo Bravo junto a Wladimir Aranda.',en:'Part of Home Sessions, a music project by Pablo Bravo with Wladimir Aranda.'}}));
 
-/* Sitios web: solo capturas. La invitación va sin fecha ni dirección */
-[['Invitación de matrimonio','1036/666','web-invitacion-1',{es:'Sitio de la invitación de matrimonio de Antonia y Pablo.',en:'Wedding invitation website for Antonia and Pablo.'}],
- ['Invitación: dress code','1036/788','web-invitacion-2',{es:'Página de dress code de la invitación de matrimonio.',en:'Dress code page of the wedding invitation website.'}],
- ['Paralelepípedo','1036/700','web-paralelepipedo',{es:'Prototipo de una plataforma de clases particulares, online y presenciales. Los datos que se ven son de ejemplo.',en:'Prototype of a private tutoring platform, online and in person. The data shown is sample data.'}],
- ['Black Friday KYA','1036/786','web-black-friday',{es:'Portada de Black Friday para la tienda online de KYA, con letras de globo, franja en movimiento y cuenta regresiva.',en:'Black Friday homepage for the KYA online store, with balloon letters, a moving banner and a countdown.'}],
- ['Este portafolio','1054/864','web-portafolio',{es:'Sí, es este mismo sitio. No abras la captura dentro de la captura: nadie sabe qué pasa.',en:'Yes, it is this very site. Do not open the screenshot inside the screenshot: nobody knows what happens.'}]
+/* Sitios web: solo capturas */
+[['Paralelepípedo: portal del estudiante','824/727','web-para-estudiante',{es:'Panel del estudiante en Paralelepípedo, prototipo de una plataforma de clases particulares. Los datos son de ejemplo.',en:'Student dashboard in Paralelepípedo, a prototype of a private tutoring platform. The data is sample data.'}],
+ ['Paralelepípedo: portal del apoderado','824/822','web-para-apoderado',{es:'Panel del apoderado en Paralelepípedo, prototipo de una plataforma de clases particulares. Los datos son de ejemplo.',en:'Parent dashboard in Paralelepípedo, a prototype of a private tutoring platform. The data is sample data.'}],
+ ['Paralelepípedo: portal del profesor','846/844','web-para-profesor',{es:'Panel del profesor en Paralelepípedo, prototipo de una plataforma de clases particulares. Los datos son de ejemplo.',en:'Teacher dashboard in Paralelepípedo, a prototype of a private tutoring platform. The data is sample data.'}],
+ ['Black Friday KYA','1036/786','web-black-friday',{es:'Portada de Black Friday para la tienda online de KYA, con letras de globo, franja en movimiento y cuenta regresiva.',en:'Black Friday homepage for the KYA online store, with balloon letters, a moving banner and a countdown.'}]
 ].forEach(a=>P.push({t:a[0],cl:'Sitios web',k:'Sitio web',ke:'Website',ar:a[1],imgs:['img/'+a[2]+'.jpg'],tools:[],y:2026,c:['#222','#888'],d:a[3]}));
 
 /* ========= MOTOR ========= */
@@ -400,7 +399,7 @@ const thumb=(p,i)=>p.vid?frame(p):p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}
 const FOLDERS={"Sitios web":"Sitios web","Pablo Bravo · Wladimir Aranda":"Home Sessions","AIMAGEN":"AIMAGEN","Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store – KYA","Sire · DB Store":"DB Store – KYA","KYA":"DB Store – KYA"};
 const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
 /* pieza que se usa como portada de cada proyecto (si no está aquí, es la primera) */
-const COVER={"DB Store – KYA":"KYA","Home Sessions":"Portada Sesión 02","Sitios web":"Paralelepípedo"};
+const COVER={"DB Store – KYA":"KYA","Home Sessions":"Portada Sesión 02","Sitios web":"Paralelepípedo: portal del estudiante"};
 const cov=d=>{const i=d.list.find(i=>P[i].t===COVER[d.t]);return i===undefined?d.list[0]:i};
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
@@ -421,7 +420,7 @@ function gallery(list){
 }
 function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div>'+(o.e||[]).map(x=>'<div class="ty">'+esc(x)+'</div>').join('')+'</details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
- "Sitios web":{es:"Diseño y desarrollo web: una invitación de matrimonio, una plataforma de clases, una portada de Black Friday y el lugar donde estás ahora.",en:"Web design and development: a wedding invitation, a tutoring platform, a Black Friday homepage and the place you are in right now."},
+ "Sitios web":{es:"Diseño y desarrollo web: los portales de Paralelepípedo, prototipo de una plataforma de clases particulares, y la portada de Black Friday de KYA.",en:"Web design and development: the dashboards of Paralelepípedo, a prototype of a private tutoring platform, and the KYA Black Friday homepage."},
  "Home Sessions":{es:"Proyecto musical de Pablo Bravo junto a Wladimir Aranda: sesiones en vivo, con sus portadas, canvas y videos de lanzamiento.",en:"Music project by Pablo Bravo with Wladimir Aranda: live sessions, with their covers, canvases and release videos."},
  "AIMAGEN":{es:"Videos para AIMAGEN: el estreno de su servicio de mujeres y una pieza de marca.",en:"Videos for AIMAGEN: the launch of its women's service and a brand film."},
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados, campañas y animaciones de gol.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results, campaigns and goal animations."},
@@ -454,7 +453,7 @@ function buildDesk(){
   items();const desk=$('#desk');desk.innerHTML='';
   D.forEach(d=>{
     const el=document.createElement('div');el.className='ico';el.tabIndex=0;
-    el.innerHTML='<div class="th'+(d.t==='DB Store – KYA'?' c45':(p=>(p.vid||d.t==='Sitios web')&&ratio(p)>1.2)(P[d.folder?cov(d):d.i])?' wide':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    el.innerHTML='<div class="th'+(d.t==='DB Store – KYA'?' c45':(p=>(p.vid||d.t==='Sitios web')&&ratio(p)>1.1)(P[d.folder?cov(d):d.i])?' wide':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
     d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
