@@ -330,7 +330,7 @@ P.splice(2,0,{t:'Unboxing MIR880F (video)',cl:'Marani · DB Store',k:'Video de p
   d:{es:'Unboxing del procesador Marani MIR880F para DB Store.',en:'Unboxing of the Marani MIR880F processor for DB Store.'}});
 P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Carrusel y clip de prédica',en:'Carousel and sermon clip'},k:'Carrusel > Edición de video > Color > Subtítulos',ke:'Carousel > Video editing > Color > Subtitles',
   car:{t:'Presionados pero no quebrantados',f:[1,2,3,4,5,6,7].map(n=>'img/jonathan-carrusel-'+n+(n===5?'.mp4':'.jpg'))},tools:['Pr'],imgs:[],vid:'img/jonathan-mendoza.mp4',at:2.2,ar:'9/16',y:2026,c:['#222','#888'],
-  e:{es:['Año: 2026','Mi parte en el clip: edición, color, subtítulos y cortes'],en:['Year: 2026','My role in the clip: editing, color, subtitles and cuts']},
+  e:{es:['Año: 2026','Mi parte en el carrusel: todo, excepto la cámara y las fotos','Mi parte en el clip: edición, color, subtítulos y cortes'],en:['Year: 2026','My role in the carousel: everything except camera and photos','My role in the clip: editing, color, subtitles and cuts']},
   d:{es:'Carrusel "Presionados pero no quebrantados" y clip vertical de una prédica del pastor Jonathan Mendoza, para redes sociales.',en:'"Presionados pero no quebrantados" carousel and vertical clip of a sermon by pastor Jonathan Mendoza, for social media.'}});
 P.push({t:'BezaClub',cl:'BezaClub',s:{es:'Video inmobiliario',en:'Real estate video'},k:'Edición de video > Motion graphics > Color',ke:'Video editing > Motion graphics > Color',tools:['Pr'],imgs:[],vid:'img/bezaclub-01.mp4',at:5.35,ar:'9/16',y:2025,c:['#222','#888'],
   e:{es:['Año: 2025','Mi parte: todo, excepto la filmación'],en:['Year: 2025','My role: everything except filming']},
@@ -365,10 +365,10 @@ const frame=p=>'<video class="fr" src="'+esc(p.vid)+'#t='+(p.at||1)+'" muted pla
 const thumb=(p,i)=>p.vid?frame(p):p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:cover(p,i,false);
 
 /* íconos del escritorio: posiciones en nube. Los proyectos de un cliente en FOLDERS se agrupan en una carpeta */
-const FOLDERS={"AIMAGEN":"AIMAGEN","Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store · KYA","Sire · DB Store":"DB Store · KYA","KYA":"DB Store · KYA"};
+const FOLDERS={"AIMAGEN":"AIMAGEN","Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store – KYA","Sire · DB Store":"DB Store – KYA","KYA":"DB Store – KYA"};
 const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
 /* pieza que se usa como portada de cada proyecto (si no está aquí, es la primera) */
-const COVER={"DB Store · KYA":"KYA"};
+const COVER={"DB Store – KYA":"KYA"};
 const cov=d=>{const i=d.list.find(i=>P[i].t===COVER[d.t]);return i===undefined?d.list[0]:i};
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
@@ -391,7 +391,7 @@ const GD={
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados, campañas y animaciones de gol.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results, campaigns and goal animations."},
  "RG Music":{es:"Portada para Del sonido a la experiencia, la serie de video de RG Music.",en:"Cover for Del sonido a la experiencia, a video series by RG Music."},
  "RG Store":{es:"Lanzamiento de la tienda online y video del Training Taylor Chile.",en:"Online store launch and a video of the Taylor Chile training."},
- "DB Store · KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
+ "DB Store – KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
 };
 function openGroup(d){
   const ps=d.list.map(i=>P[i]),u=a=>[...new Set(a)];
