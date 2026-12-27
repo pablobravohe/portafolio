@@ -327,6 +327,9 @@ P.push({t:'BezaClub',cl:'BezaClub',s:{es:'Video inmobiliario',en:'Real estate vi
 P.push({t:'AIMAGEN',cl:'AIMAGEN',s:{es:'Video de lanzamiento',en:'Launch video'},k:'Filmación > Edición de video > Color',ke:'Filming > Video editing > Color',tools:['Pr'],imgs:[],vid:'img/aimagen-servicio-mujeres.mp4',at:26,ar:'16/9',y:2026,c:['#222','#888'],
   e:{es:['Año: 2026','Mi parte: todo, incluida la cámara'],en:['Year: 2026','My role: everything, including camera']},
   d:{es:'Video para el estreno del servicio de mujeres de AIMAGEN.',en:'Video for the launch of the AIMAGEN women\'s service.'}});
+P.splice(P.findIndex(p=>p.t==='Partido vs Naval')+1,0,{t:'Gol',cl:'Futuro FC',k:'Animación de gol',ke:'Goal animation',tools:['Ae'],imgs:[],vid:'img/futuro-fc-gol.mp4',at:3.5,ar:'9/16',y:2026,c:['#222','#888'],
+  e:{es:['Año: 2026'],en:['Year: 2026']},
+  d:{es:'Animación para celebrar los goles de Futuro FC en redes sociales.',en:'Animation to celebrate Futuro FC goals on social media.'}});
 
 /* ========= MOTOR ========= */
 let L=(localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en'));
@@ -363,14 +366,14 @@ const pic=(i,go)=>{const p=P[i],r=ratio(p).toFixed(4);
   if(p.vid)return go?'<button data-i="'+i+'" title="'+esc(p.t)+'" aria-label="'+esc(p.t)+'" class="pc" style="--r:'+r+'">'+frame(p)+'<i class="play"></i></button>':'<div class="pc solo" style="--r:'+r+'"><video src="'+esc(p.vid)+'#t=0.001" controls playsinline preload="metadata" aria-label="'+esc(p.t)+'"></video></div>';
   return '<'+(go?'button data-i="'+i+'" title="'+esc(p.t)+'"':'div')+' class="pc" style="--r:'+r+'"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"></'+(go?'button':'div')+'>'};
 function gallery(list){
-  const F={1:[1],2:[2],3:[1,2],4:[2,2],5:[2,3],6:[2,1,3],7:[2,3,2]},rows=[];let v=[];
-  const flush=()=>{while(v.length){const f=F[Math.min(v.length,7)];for(const n of f)rows.push(v.splice(0,n))}};
+  const F={1:[1],2:[2],3:[1,2],4:[2,2],5:[2,3],6:[2,1,3],7:[2,3,2],8:[3,2,3]},rows=[];let v=[];
+  const flush=()=>{while(v.length){const f=F[v.length]||[2,3];for(const n of f)rows.push(v.splice(0,n))}};
   list.forEach(i=>{if(ratio(P[i])>=1){flush();rows.push([i])}else v.push(i)});flush();
   return rows.map(r=>'<div class="row">'+r.map(i=>pic(i,list.length>1)).join('')+'</div>').join('');
 }
 function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div>'+(o.e||[]).map(x=>'<div class="ty">'+esc(x)+'</div>').join('')+'</details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
- "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados y campañas.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results and campaigns."},
+ "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados, campañas y animaciones de gol.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results, campaigns and goal animations."},
  "RG Music":{es:"Portada para Del sonido a la experiencia, la serie de video de RG Music.",en:"Cover for Del sonido a la experiencia, a video series by RG Music."},
  "RG Store":{es:"Lanzamiento de la tienda online y video del Training Taylor Chile.",en:"Online store launch and a video of the Taylor Chile training."},
  "DB Store · KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
