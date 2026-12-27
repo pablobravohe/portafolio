@@ -335,6 +335,9 @@ const thumb=(p,i)=>p.vid?frame(p):p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}
 /* íconos del escritorio: posiciones en nube. Los proyectos de un cliente en FOLDERS se agrupan en una carpeta */
 const FOLDERS={"Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store · KYA","Sire · DB Store":"DB Store · KYA","KYA":"DB Store · KYA"};
 const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
+/* pieza que se usa como portada de cada proyecto (si no está aquí, es la primera) */
+const COVER={"DB Store · KYA":"KYA"};
+const cov=d=>{const i=d.list.find(i=>P[i].t===COVER[d.t]);return i===undefined?d.list[0]:i};
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
 function openItem(d){d.folder?openGroup(d):openProject(d.i)}
@@ -359,7 +362,7 @@ const GD={
 };
 function openGroup(d){
   const ps=d.list.map(i=>P[i]),u=a=>[...new Set(a)];
-  const w=infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(ps[0],d.list[0]),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),b:gallery(d.list)});
+  const w=infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(P[cov(d)],cov(d)),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),b:gallery(d.list)});
   w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openProject(+b.dataset.i));
 }
 function layout(){
@@ -380,7 +383,7 @@ function buildDesk(){
   items();const desk=$('#desk');desk.innerHTML='';
   D.forEach(d=>{
     const el=document.createElement('div');el.className='ico';el.tabIndex=0;
-    el.innerHTML='<div class="th">'+(d.folder?thumb(P[d.list[0]],d.list[0]):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    el.innerHTML='<div class="th">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
     d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
