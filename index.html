@@ -239,6 +239,54 @@ button.pc{cursor:zoom-in}.pc img{display:block;width:100%;height:100%;object-fit
   .al p{font-size:14px}.al button{font-size:14px;padding:9px 14px}
 }
 @media(hover:none){#dock .app:hover{transform:none}.app .tip{display:none}.ico:hover .th{transform:none}}
+
+/* ===== celular: pantalla de inicio de teléfono ===== */
+.mapp,.cal,.atras,.casa{display:none}
+@media(max-width:700px){
+  #menubar{top:env(safe-area-inset-top);left:0;right:0;height:62px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-content:center;gap:2px 10px;padding:0 22px 0 28px;border:0;background:none;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 4px rgba(0,0,0,.35);z-index:10}
+  #menubar .sp,#menubar #clock{display:none}
+  #menubar .me{grid-area:1/1;font-size:17px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  #menubar .hide-m{display:block;grid-area:2/1;font-size:12px;opacity:.9;white-space:nowrap}
+  #menubar .lang{grid-area:1/2/3/3;align-self:center;border:0;border-radius:0;overflow:visible;gap:0}
+  #menubar .lang button{padding:12px 7px;font-size:15px;opacity:.5;text-shadow:inherit}#menubar .lang button.on{background:none;color:#fff;opacity:1}
+  #desk{inset:calc(62px + env(safe-area-inset-top)) 0 0 0;bottom:0}
+  #desk.grid-m{grid-template-columns:repeat(4,1fr);grid-auto-rows:83px;gap:15px 0;padding:14px 14px calc(136px + env(safe-area-inset-bottom))}
+  #desk.grid-m .ico,#desk.grid-m .mapp{display:flex;flex-direction:column;align-items:center;gap:7px;width:auto;min-width:0;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s,filter .16s}
+  #desk.grid-m .ico .th,#desk.grid-m .ico .th.wide{flex:none;width:62px;height:62px;border-radius:15px;overflow:hidden;background:#222;box-shadow:0 2px 8px rgba(0,0,0,.22);transform:none}
+  #desk.grid-m .ico .th img,#desk.grid-m .ico .th .fr{width:100%!important;height:100%!important;aspect-ratio:auto;object-fit:cover!important}
+  .mapp .mi{display:block;flex:none;width:62px;height:62px}.mapp .mi>*{display:block;width:100%;height:100%;overflow:hidden}.mapp .mi img,.mapp .mi svg{display:block;width:100%;height:100%}
+  #desk.grid-m span.n,#desk.grid-m .ico>span{font-size:11.5px;font-weight:500;line-height:14px;text-transform:none;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;text-align:center;padding:0;background:none}
+  #desk.grid-m .cal{display:flex;flex-direction:column;align-items:center;gap:7px;grid-area:3/1/5/3}
+  .cal .cb{width:160px;height:160px;border-radius:27px;padding:17px;background:linear-gradient(#333336,#1b1b1d);color:#fff;box-shadow:inset 0 0 0 .7px rgba(255,255,255,.22),0 2px 10px rgba(0,0,0,.25)}
+  .cal b,.cal i,.cal em{display:block;font-style:normal}.cal b{font-size:11.5px;font-weight:600;color:#ec6a66;text-transform:uppercase;letter-spacing:.02em}.cal i{font-size:35px;line-height:1.08;font-weight:400;margin-top:1px}.cal em{margin-top:24px;font-size:14.5px;color:rgba(255,255,255,.62)}
+  #desk.grid-m .ico:active,#desk.grid-m .mapp:active,#dock .app:active{transform:scale(.9);filter:brightness(.75)}
+  #dock{left:17px;right:17px;bottom:calc(16px + env(safe-area-inset-bottom));width:auto;height:98px;max-width:none;transform:none;flex-wrap:nowrap;align-items:center;justify-content:space-evenly;gap:0;padding:0 6px;border-radius:44px;background:rgba(24,12,10,.42);box-shadow:inset 0 0 0 .7px rgba(255,255,255,.28);z-index:20}
+  #dock .app{display:none;width:62px;height:62px;transition:transform .16s,filter .16s}
+  #dock .app[data-k=notes],#dock .app[data-k=photos],#dock .app[data-k=ig],#dock .app[data-k=mail]{display:block}
+  .app.open::after{display:none}
+  .win:not(.dlg){inset:0!important;border-radius:0;box-shadow:none;transform-origin:var(--ox,50%) var(--oy,60%);animation:sube .34s cubic-bezier(.2,.85,.2,1)}
+  .win.baja:not(.dlg){animation:baja .22s cubic-bezier(.5,0,.8,.4) forwards;pointer-events:none}
+  .win:not(.dlg) .bar{position:relative;height:calc(50px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0;margin:0;box-shadow:0 1px rgba(0,0,0,.1);touch-action:auto}
+  .win:not(.dlg) .dots{display:none}
+  .win:not(.dlg) .atras{display:flex;align-items:center;gap:7px;height:44px;padding:0 10px;border:0;background:none;color:#0a63e0;font-size:16.5px;z-index:1;-webkit-tap-highlight-color:transparent}
+  .atras::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 0 2.4px 2.4px;transform:rotate(45deg);margin-left:3px}
+  .win:not(.dlg) .ttl{position:absolute;left:96px;right:96px;margin:0;text-align:center;font-size:16.5px;font-weight:600}
+  .win:not(.dlg) .body{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .win:not(.dlg) .casa{display:block;position:absolute;left:50%;bottom:0;width:200px;height:26px;margin-left:-100px;border:0;background:none;touch-action:none;z-index:6}
+  .casa::after{content:"";position:absolute;left:32px;right:32px;bottom:8px;height:5px;border-radius:5px;background:#111}
+  .inf{padding:16px}.inf .hd{gap:14px;margin-bottom:16px}.inf .hd .th{width:76px;height:76px;border-radius:18px}.inf .hd .th>img,.inf .hd .th .fr{width:100%!important;height:100%!important;object-fit:cover!important}
+  .inf .hd b{font-size:23px;letter-spacing:-.02em;line-height:1.1}.inf .hd span{color:#6b6b6b}
+  .inf .ds{background:none;color:#222;padding:0;font-size:15.5px;margin-bottom:14px}
+  .inf details{border-top:1px solid rgba(0,0,0,.1);padding:8px 0}.inf .ty{padding-left:0}.inf .pv{padding:6px 0 0}
+  .inf .fl{border-radius:12px;overflow:hidden}.pc,.jugar{border-radius:14px}
+  .notes nav{padding:10px 14px;border:0}.notes nav button{border-radius:10px}.notes article{padding:16px}
+  .win.dlg{top:32%!important;width:min(300px,calc(100vw - 48px))!important;margin-left:calc(min(300px,100vw - 48px)/-2);background:rgba(246,243,242,.97);color:#111;border-radius:24px;box-shadow:0 0 0 100vmax rgba(0,0,0,.38);animation:pop .24s cubic-bezier(.2,1.2,.5,1)}
+  .dlg .bar{height:auto;border:0;background:none;padding:18px 18px 0;justify-content:center}.dlg .ttl{flex:none;font-size:17px;font-weight:600;color:#111}
+  .al{display:block;text-align:center;padding:10px 0 0}.al .ai{width:52px;height:52px;margin:0 auto 10px}.al p{padding:0 20px 18px;font-size:14.5px;line-height:1.38}
+  .al button{display:block;width:100%;border-radius:0;border-top:1px solid rgba(0,0,0,.12);background:none;color:#0a63e0;font-size:17px;font-weight:600;padding:14px}.al button:hover{background:none}.al button:active{background:rgba(0,0,0,.06)}
+}
+@keyframes sube{from{transform:scale(.18);opacity:0;border-radius:90px}40%{opacity:1}}
+@keyframes baja{to{transform:scale(.18);opacity:0;border-radius:90px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -472,12 +520,21 @@ function buildDesk(){
 
 /* ventanas */
 let zTop=100;const wins={};
+const fono=()=>matchMedia('(max-width:700px)').matches;
+const cima=()=>Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
+let saltar=0,toque=null;
+addEventListener('pointerdown',e=>{toque=[e.clientX,e.clientY]},true);
+addEventListener('popstate',()=>{if(saltar){saltar--;return}const t=cima();if(t)closeWin(t.dataset.id,true)});
+function alInicio(){const n=Object.keys(wins).length;Object.keys(wins).forEach(id=>closeWin(id,true));if(n&&history.state&&history.state.v){saltar++;history.go(-n)}}
 function openWin(id,title,html,w=620,h=520){
   if(wins[id]){focus(wins[id]);return wins[id]}
   const n=Object.keys(wins).length, el=document.createElement('section');el.className='win';
   const vw=innerWidth,vh=innerHeight;w=Math.min(w,vw-40);h=Math.min(h,vh-140);
   el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(20,(vw-w)/2+n*26-30)}px;top:${Math.max(44,(vh-h)/2-40+n*26)}px`;
-  el.innerHTML=`<div class="bar"><div class="dots"><i title="Cerrar"></i><i></i><i></i></div><div class="ttl">${esc(title)}</div></div><div class="body">${html}</div>`;
+  el.innerHTML=`<div class="bar"><div class="dots"><i title="Cerrar"></i><i></i><i></i></div><button class="atras">${n?(L==='es'?'Atrás':'Back'):(L==='es'?'Inicio':'Home')}</button><div class="ttl">${esc(fono()?((DOCK.find(a=>a.k===id)||{n:{}}).n[L]||title.replace(T[L].info,'')):title)}</div></div><div class="body">${html}</div><button class="casa" aria-label="${L==='es'?'Ir al inicio':'Go home'}"></button>`;
+  if(fono()){if(toque){el.style.setProperty('--ox',toque[0]+'px');el.style.setProperty('--oy',toque[1]+'px')}history.pushState({v:n+1},'')}
+  $('.atras',el).onclick=()=>closeWin(id);
+  const casa=$('.casa',el);let cy=0;casa.addEventListener('pointerdown',e=>{cy=e.clientY;casa.setPointerCapture(e.pointerId)});casa.addEventListener('pointerup',e=>{if(cy-e.clientY>12)alInicio()});casa.onclick=()=>{if(wins[id])alInicio()};
   document.body.appendChild(el);wins[id]=el;el.dataset.id=id;focus(el);
   el.addEventListener('pointerdown',()=>focus(el));
   $('.dots i',el).addEventListener('click',e=>{e.stopPropagation();closeWin(id)});
@@ -488,7 +545,10 @@ function openWin(id,title,html,w=620,h=520){
   markDock();return el;
 }
 function focus(el){el.style.zIndex=++zTop+3000}
-function closeWin(id){if(wins[id]){wins[id].remove();delete wins[id];markDock()}}
+function closeWin(id,pop){const el=wins[id];if(!el)return;delete wins[id];markDock();
+  if(!fono())return el.remove();
+  if(!pop&&history.state&&history.state.v){saltar++;history.back()}
+  el.classList.contains('dlg')?el.remove():(el.classList.add('baja'),setTimeout(()=>el.remove(),200))}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const top=Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top.dataset.id)}});
 
 /* carrusel para deslizar: car = {t:título, f:[archivos]} */
@@ -568,6 +628,9 @@ function buildDock(){
   DOCK.forEach(a=>{if(a==='|'){const s=document.createElement('span');s.className='sep';d.appendChild(s);return}
     const b=document.createElement('button');b.className='app';b.dataset.k=a.k;b.setAttribute('aria-label',a.n[L]);
     b.innerHTML=icon(a.k)+`<span class="tip">${a.n[L]}</span>`;b.onclick=a.go;d.appendChild(b)});
+  /* en celular, estas apps van en la pantalla de inicio */
+  document.querySelectorAll('.mapp').forEach(x=>x.remove());
+  ['mc'].forEach(k=>{const a=DOCK.find(a=>a.k===k),b=document.createElement('button');b.className='mapp';b.innerHTML='<div class="mi">'+icon(k)+'</div><span class="n">'+a.n[L]+'</span>';b.onclick=a.go;$('#desk').appendChild(b)});
   markDock();
 }
 function markDock(){document.querySelectorAll('#dock .app').forEach(b=>b.classList.toggle('open',!!wins[b.dataset.k]))}
@@ -576,11 +639,14 @@ function markDock(){document.querySelectorAll('#dock .app').forEach(b=>b.classLi
 function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);
   document.querySelectorAll('#menubar .lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  Object.keys(wins).forEach(closeWin);buildDock();tick()}
+  Object.keys(wins).forEach(id=>closeWin(id));buildDock();tick()}
 document.querySelectorAll('#menubar .lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
 /* reloj */
-function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString(L==='es'?'es-CL':'en-US',{weekday:'short',day:'numeric',month:'short'})+'  '+d.toLocaleTimeString(L==='es'?'es-CL':'en-US',{hour:'2-digit',minute:'2-digit'})}
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString(L==='es'?'es-CL':'en-US',{weekday:'short',day:'numeric',month:'short'})+'  '+d.toLocaleTimeString(L==='es'?'es-CL':'en-US',{hour:'2-digit',minute:'2-digit'});
+  /* widget de calendario, solo en celular */
+  let c=$('.cal');if(!c){c=document.createElement('div');c.className='cal';$('#desk').appendChild(c)}
+  c.innerHTML='<div class="cb"><b>'+d.toLocaleDateString(L==='es'?'es-CL':'en-US',{weekday:'long'})+'</b><i>'+d.getDate()+'</i><em>'+(L==='es'?'Sin eventos hoy':'No events today')+'</em></div><span class="n">'+(L==='es'?'Calendario':'Calendar')+'</span>'}
 setInterval(tick,15000);
 
 if(SITE.photo){document.querySelectorAll('#bg img').forEach(i=>i.src=SITE.photo)}
