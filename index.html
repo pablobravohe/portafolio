@@ -291,7 +291,7 @@ const P=[
  ["MIR360E","Marani · DB Store","Lanzamiento de producto","Product launch","Ps Ai","01","m"],
  ["Unboxing MIR880F","Marani · DB Store","Portada de video","Video cover","Ps Ai","02","m"],
  ["Sire en DB Store","Sire · DB Store","Lanzamiento de marca","Brand launch","Ps","17","m"],
- ["RG Store","RG Music","Lanzamiento tienda online","Online store launch","Ps Ai","07","m"],
+ ["RG Store","RG Store","Lanzamiento tienda online","Online store launch","Ps Ai","07","m"],
  ["Del sonido a la experiencia","RG Music","Portada de serie de video","Video series cover","Ps Ai","10","m"],
  ["Es el tiempo","Jorge Bravo","Portada de single (Live)","Single cover (Live)","Ps","08","c"],
  ["KYA","KYA","Key visual 3D","3D key visual","Ps","15","m"],
@@ -325,7 +325,7 @@ function wide(p,i,n){const [a,b]=p.c;return `<svg viewBox="0 0 160 ${n?100:90}" 
 const thumb=(p,i)=>p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:cover(p,i,false);
 
 /* íconos del escritorio: posiciones en nube. Los proyectos de un cliente en FOLDERS se agrupan en una carpeta */
-const FOLDERS={"Futuro FC":"Futuro FC","RG Music":"RG Music","Marani · DB Store":"DB Store · KYA","Sire · DB Store":"DB Store · KYA","KYA":"DB Store · KYA"};
+const FOLDERS={"Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store · KYA","Sire · DB Store":"DB Store · KYA","KYA":"DB Store · KYA"};
 const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
@@ -343,7 +343,8 @@ function gallery(list){
 function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div></details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados y campañas.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results and campaigns."},
- "RG Music":{es:"Piezas para RG Music: lanzamiento de RG Store y la serie de video Del sonido a la experiencia.",en:"Pieces for RG Music: the RG Store launch and the video series Del sonido a la experiencia."},
+ "RG Music":{es:"Portada para Del sonido a la experiencia, la serie de video de RG Music.",en:"Cover for Del sonido a la experiencia, a video series by RG Music."},
+ "RG Store":{es:"Gráfica de lanzamiento de la tienda online de RG Store.",en:"Launch graphic for the RG Store online shop."},
  "DB Store · KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
 };
 function openGroup(d){
