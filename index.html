@@ -204,6 +204,8 @@ button.pc{cursor:zoom-in}.pc img{display:block;width:100%;height:100%;object-fit
 .car .ar::before{content:"";position:absolute;inset:-6px}.car .ar::after{content:"";position:absolute;left:12px;top:12px;width:7px;height:7px;border:solid #222;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:-2px}.car .pv0{left:8px}.car .pv0::after{transform:rotate(-135deg);margin-left:1px}.car .nx{right:8px}
 .car .cn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;pointer-events:none}
 .car .dt{display:flex;justify-content:center;gap:5px;padding-top:10px}.car .dt i{width:6px;height:6px;border-radius:50%;background:#bdb7b5}.car .dt i.on{background:#0a55d0}
+.jugar{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#6ab0e8}.jugar canvas{display:block;width:100%;image-rendering:pixelated}.jugar span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#2d5fd0;color:#fff;font-weight:600;font-size:15px;padding:10px 26px;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.jugar:hover span{background:#3b6fe4}
+.win .body:has(.jg){overflow:hidden}
 .inf .ty a{color:#0a55d0}
 .icw.ic-bin,.icw.ic-bin2,#dock .icw.ic-bin{overflow:visible}.icw.ic-bin img,.icw.ic-bin2 img{object-fit:contain}
 .inf .fl{list-style:none;margin:0;padding:0;background:#fff}.inf .fl li{display:flex;justify-content:space-between;gap:12px;padding:7px 8px}.inf .fl li:nth-child(even){background:#f5f3f2}.inf .fl span{overflow-wrap:anywhere}.inf .fl i{font-style:normal;color:#6b6b6b;white-space:nowrap}
@@ -492,23 +494,12 @@ function openBin(){
   $('.em',w).onclick=()=>alertWin('bin2',t.bin,L==='es'?'No se puede vaciar. El cliente acaba de pedir "la primera, la que te mandé al principio".':'Cannot empty the bin. The client just asked for "the first one, from the beginning".',L==='es'?'Respirar hondo':'Take a deep breath');
 }
 function openBlocks(){
-  const t=T[L],N=16,S=18;
   const es=L==='es',w=infoWin('mc',{t:'Minecraft',s:es?'Un referente muy serio':'A very serious influence',th:icon('mc'),
     d:es?'Otros diseñadores citan a la Bauhaus. Pablo, cuando puede, juega Minecraft: ejercita la inspiración creativa a base de píxeles y cuadrados. Ahora está trabajando, pero si quieres jugar con él, aquí abajo está su ID.':'Other designers quote the Bauhaus. Pablo, whenever he can, plays Minecraft: he trains his creative inspiration with pixels and squares. He is working right now, but if you want to play with him, his ID is below.',
     r:[[es?'Estado':'Status',es?'Trabajando (eso dice)':'Working (so he says)'],['ID',SITE.minecraft?esc(SITE.minecraft):(es?'secreto de estado. <a href="mailto:'+SITE.email+'?subject=Minecraft">Pídeselo por correo</a>':'classified. <a href="mailto:'+SITE.email+'?subject=Minecraft">Ask him by email</a>')],[es?'Paleta favorita':'Favourite palette',es?'Tierra, piedra y pánico al creeper':'Dirt, stone and fear of creepers']],
-    b:'<div class="mc"><canvas width="'+N*S+'" height="'+N*S+'"></canvas><div class="pal"></div>'+t.mcHelp+'</div>'});
-  const cv=$('canvas',w),x=cv.getContext('2d'),pal=$('.pal',w);
-  const cols=['#6ab04c','#8d5524','#7f8c8d','#f6e58d','#2d3436','#e17055'];let cur=0;
-  const g=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>r>=12?(r===12?0:1):-1));
-  cols.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;if(!i)b.className='on';b.onclick=()=>{cur=i;pal.querySelectorAll('button').forEach(z=>z.classList.remove('on'));b.classList.add('on')};pal.appendChild(b)});
-  function draw(){x.fillStyle='#8ecae6';x.fillRect(0,0,cv.width,cv.height);for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=g[r][c];if(v<0)continue;x.fillStyle=cols[v];x.fillRect(c*S,r*S,S,S);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(c*S,r*S+S-3,S,3);x.fillStyle='rgba(255,255,255,.15)';x.fillRect(c*S,r*S,S,3)}}
-  let hold;const at=e=>{const b=cv.getBoundingClientRect();return[Math.floor((e.clientY-b.top)/b.height*N),Math.floor((e.clientX-b.left)/b.width*N)]};
-  cv.addEventListener('contextmenu',e=>e.preventDefault());
-  cv.addEventListener('pointerdown',e=>{const[r,c]=at(e);if(r<0||c<0||r>=N||c>=N)return;
-    if(e.button===2){g[r][c]=-1;draw();return}
-    hold=setTimeout(()=>{g[r][c]=-1;draw();hold=null},450);g[r][c]=cur;draw()});
-  cv.addEventListener('pointerup',()=>clearTimeout(hold));
-  draw();
+    b:'<button class="jugar"><canvas width="250" height="140"></canvas><span>'+(es?'Jugar':'Play')+'</span></button><p class="cap" style="margin-top:8px">'+(es?'Tala, mina, fabrica y construye. Tu mundo se guarda en este navegador.':'Chop, mine, craft and build. Your world is saved in this browser.')+'</p>'});
+  const ok=()=>JUEGO.mini($('.jugar canvas',w));$('.jugar',w).onclick=()=>{if(window.JUEGO)JUEGO.play(openWin,L)};
+  if(window.JUEGO)ok();else{const s=document.createElement('script');s.src='juego.js?v=1';s.onload=ok;document.head.appendChild(s)}
 }
 
 /* dock: íconos propios (no son los logos oficiales) */
