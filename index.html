@@ -206,6 +206,7 @@ button.pc{cursor:zoom-in}.pc img{display:block;width:100%;height:100%;object-fit
 .car .dt{display:flex;justify-content:center;gap:5px;padding-top:10px}.car .dt i{width:6px;height:6px;border-radius:50%;background:#bdb7b5}.car .dt i.on{background:#0a55d0}
 .jugar{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#6ab0e8}.jugar canvas{display:block;width:100%;image-rendering:pixelated}.jugar span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#2d5fd0;color:#fff;font-weight:600;font-size:15px;padding:10px 26px;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.jugar:hover span{background:#3b6fe4}
 .win .body:has(.jg){overflow:hidden}
+.pc.yt{position:relative;color:#fff;text-decoration:none}.pc.yt span{position:absolute;left:10px;bottom:10px;background:rgba(15,15,18,.8);font-size:12px;font-weight:600;padding:6px 10px;border-radius:5px}
 .inf .ty a{color:#0a55d0}
 .icw.ic-bin,.icw.ic-bin2,#dock .icw.ic-bin{overflow:visible}.icw.ic-bin img,.icw.ic-bin2 img{object-fit:contain}
 .inf .fl{list-style:none;margin:0;padding:0;background:#fff}.inf .fl li{display:flex;justify-content:space-between;gap:12px;padding:7px 8px}.inf .fl li:nth-child(even){background:#f5f3f2}.inf .fl span{overflow-wrap:anywhere}.inf .fl i{font-style:normal;color:#6b6b6b;white-space:nowrap}
@@ -347,6 +348,17 @@ P.push({t:'Su imagen',cl:'AIMAGEN',k:'Video de marca',ke:'Brand film',tools:['Pr
   e:{es:['Año: 2026','Mi parte: todo, con grabaciones propias y video de stock'],en:['Year: 2026','My role: everything, with my own footage and stock video']},
   d:{es:'Video de marca para AIMAGEN: del ruido del mundo a la calma de la barbería.',en:'Brand film for AIMAGEN: from the noise of the world to the calm of the barbershop.'}});
 
+/* Home Sessions: yt = video de YouTube (se abre allá) */
+[['Home Session 02','Sesión en vivo','Live session','16/9',['https://i.ytimg.com/vi/ZelBLMMQUlg/maxresdefault.jpg'],{yt:'ZelBLMMQUlg'}],
+ ['Home Session 01','Miniatura de YouTube','YouTube thumbnail','16/9',['img/home-miniatura-01.jpg']],
+ ['Portada Sesión 02','Portada','Cover','1/1',['img/home-portada-02.jpg']],
+ ['Portada Sesión 01','Portada','Cover','1/1',['img/home-portada-01.jpg']],
+ ['Fecha Sesión 01','Pieza para redes','Social media piece','9/16',['img/home-afiche-01.jpg']],
+ ['Fecha Sesión 02','Pieza para redes','Social media piece','9/16',['img/home-afiche-02.jpg']]
+].forEach(a=>P.push({t:a[0],cl:'Pablo Bravo · Wladimir Aranda',k:a[1],ke:a[2],ar:a[3],imgs:a[4],tools:[],y:2026,c:['#222','#888'],...a[5],
+  e:{es:['Año: 2026','Proyecto propio, junto a Wladimir Aranda'],en:['Year: 2026','Own project, with Wladimir Aranda']},
+  d:{es:'Parte de Home Sessions, proyecto musical de Pablo Bravo junto a Wladimir Aranda.',en:'Part of Home Sessions, a music project by Pablo Bravo with Wladimir Aranda.'}}));
+
 /* ========= MOTOR ========= */
 let L=(localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en'));
 try{if(!['es','en'].includes(L))L='es'}catch(e){L='es'}
@@ -367,10 +379,10 @@ const frame=p=>'<video class="fr" src="'+esc(p.vid)+'#t='+(p.at||1)+'" muted pla
 const thumb=(p,i)=>p.vid?frame(p):p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:cover(p,i,false);
 
 /* íconos del escritorio: posiciones en nube. Los proyectos de un cliente en FOLDERS se agrupan en una carpeta */
-const FOLDERS={"AIMAGEN":"AIMAGEN","Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store – KYA","Sire · DB Store":"DB Store – KYA","KYA":"DB Store – KYA"};
+const FOLDERS={"Pablo Bravo · Wladimir Aranda":"Home Sessions","AIMAGEN":"AIMAGEN","Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store – KYA","Sire · DB Store":"DB Store – KYA","KYA":"DB Store – KYA"};
 const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
 /* pieza que se usa como portada de cada proyecto (si no está aquí, es la primera) */
-const COVER={"DB Store – KYA":"KYA"};
+const COVER={"DB Store – KYA":"KYA","Home Sessions":"Portada Sesión 02"};
 const cov=d=>{const i=d.list.find(i=>P[i].t===COVER[d.t]);return i===undefined?d.list[0]:i};
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
@@ -379,6 +391,7 @@ function openItem(d){d.folder?openGroup(d):openProject(d.i)}
 const TALL=['02','04','07','10','15'];
 const ratio=p=>{if(p.ar)return p.ar.split('/').reduce((a,b)=>a/b);const n=p.imgs[0].match(/(\d+)\.jpg/)[1];return n==='08'?1:TALL.includes(n)?9/16:4/5};
 const pic=(i,go)=>{const p=P[i],r=ratio(p).toFixed(4);
+  if(p.yt)return '<a class="pc yt" href="https://www.youtube.com/watch?v='+p.yt+'" target="_blank" rel="noopener" style="--r:'+r+'"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"><i class="play"></i><span>'+(L==='es'?'Ver en YouTube':'Watch on YouTube')+'</span></a>';
   if(p.vid)return go?'<button data-i="'+i+'" title="'+esc(p.t)+'" aria-label="'+esc(p.t)+'" class="pc" style="--r:'+r+'">'+frame(p)+'<i class="play"></i></button>':'<div class="pc solo" style="--r:'+r+'"><video src="'+esc(p.vid)+'#t=0.001" controls playsinline preload="metadata" aria-label="'+esc(p.t)+'"></video></div>';
   return '<'+(go?'button data-i="'+i+'" title="'+esc(p.t)+'"':'div')+' class="pc" style="--r:'+r+'"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"></'+(go?'button':'div')+'>'};
 function gallery(list){
@@ -389,6 +402,7 @@ function gallery(list){
 }
 function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div>'+(o.e||[]).map(x=>'<div class="ty">'+esc(x)+'</div>').join('')+'</details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
+ "Home Sessions":{es:"Proyecto musical de Pablo Bravo junto a Wladimir Aranda: sesiones en vivo, con sus portadas, canvas y videos de lanzamiento.",en:"Music project by Pablo Bravo with Wladimir Aranda: live sessions, with their covers, canvases and release videos."},
  "AIMAGEN":{es:"Videos para AIMAGEN: el estreno de su servicio de mujeres y una pieza de marca.",en:"Videos for AIMAGEN: the launch of its women's service and a brand film."},
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados, campañas y animaciones de gol.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results, campaigns and goal animations."},
  "RG Music":{es:"Portada para Del sonido a la experiencia, la serie de video de RG Music.",en:"Cover for Del sonido a la experiencia, a video series by RG Music."},
@@ -418,7 +432,7 @@ function buildDesk(){
   items();const desk=$('#desk');desk.innerHTML='';
   D.forEach(d=>{
     const el=document.createElement('div');el.className='ico';el.tabIndex=0;
-    el.innerHTML='<div class="th'+(COVER[d.t]?' c45':(p=>p.vid&&ratio(p)>1.2)(P[d.folder?cov(d):d.i])?' wide':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    el.innerHTML='<div class="th'+(d.t==='DB Store – KYA'?' c45':(p=>p.vid&&ratio(p)>1.2)(P[d.folder?cov(d):d.i])?' wide':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
     d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
