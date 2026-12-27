@@ -420,9 +420,11 @@ const GD={
  "RG Store":{es:"Lanzamiento de la tienda online y video del Training Taylor Chile.",en:"Online store launch and a video of the Taylor Chile training."},
  "DB Store – KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
 };
+/* mi parte, cuando no es igual en todas las piezas del grupo */
+const GE={"RG Music":{es:['Mi parte en los videos: edición y color. La cámara no es mía'],en:['My role in the videos: editing and color. Camera by others']}};
 function openGroup(d){
   const ps=d.list.map(i=>P[i]),u=a=>[...new Set(a)];
-  const w=infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(P[cov(d)],cov(d)),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),e:u(ps.map(p=>JSON.stringify(p.e))).length===1&&ps[0].e&&ps[0].e[L],b:gallery(d.list)});
+  const w=infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(P[cov(d)],cov(d)),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),e:GE[d.t]?GE[d.t][L]:u(ps.map(p=>JSON.stringify(p.e))).length===1&&ps[0].e&&ps[0].e[L],b:gallery(d.list)});
   w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openProject(+b.dataset.i));
 }
 function layout(){
