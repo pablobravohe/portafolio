@@ -291,7 +291,7 @@ const CV=[
 ];
 /* Avisos del dock: [título, mensaje, botón] */
 const JOKES={
- ae:["Adobe After Effects",{es:"El render termina en 3 minutos. Lleva cuatro horas diciendo lo mismo.",en:"Render finishes in 3 minutes. It has been saying that for four hours."},{es:"Ir por otro café",en:"Get another coffee"}],
+ ae:["Adobe After Effects",{es:"El render termina en 3 minutos. Lleva cuatro horas diciendo lo mismo.",en:"Render finishes in 3 minutes. It has been saying that for four hours."},{es:"Forzar salida",en:"Force Quit"}],
  pr:["Adobe Premiere Pro",{es:"Premiere se cerró inesperadamente. Aunque, a estas alturas, ya era bastante esperable.",en:"Premiere quit unexpectedly. Although, at this point, everyone saw it coming."},{es:"Fingir sorpresa",en:"Act surprised"}],
  ai:["Adobe Illustrator",{es:"Este trazado tiene 14.382 puntos de ancla. ¿Quieres hablar de lo que pasó?",en:"This path has 14,382 anchor points. Do you want to talk about what happened?"},{es:"Prefiero que no",en:"I'd rather not"}]
 };
@@ -531,7 +531,7 @@ const DOCK=[
   '|',
   {k:'notes',n:{es:'Notas',en:'Notes'},go:()=>openNotes()},{k:'photos',n:{es:'Fotos',en:'Photos'},go:openPhotos},
   '|',
-  {k:'ig',n:'Instagram',go:()=>open(SITE.instagram,'_blank','noopener')},{k:'mail',n:{es:'Correo',en:'Mail'},go:()=>location.href='mailto:'+SITE.email},
+  {k:'ig',n:'Instagram',go:()=>open(SITE.instagram,'_blank','noopener')},{k:'mail',n:'Gmail',go:()=>location.href='mailto:'+SITE.email},
   '|',
   {k:'mc',n:'Minecraft',go:openBlocks},{k:'bin',n:{es:'Papelera',en:'Bin'},go:openBin}
 ].map(a=>a.k&&typeof a.n==='string'?{...a,n:{es:a.n,en:a.n}}:a);
