@@ -8,17 +8,20 @@
 <meta property="og:title" content="Pablo Bravo · Portafolio">
 <meta property="og:description" content="Dirección de arte, diseño gráfico, motion y fotografía.">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b3402c'/><text x='16' y='22' font-family='Arial' font-size='16' font-weight='700' text-anchor='middle' fill='white'>PB</text></svg>">
 <style>
 :root{--ink:#111;--glass:rgba(248,248,250,.9);--line:rgba(0,0,0,.09);--accent:#0a84ff}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#e9e9ec;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 
-/* fondo: retrato difuminado (provisorio, se reemplaza por tu foto) */
-#bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#f3f3f5 0%,#e4e4e8 60%,#d8d8de 100%)}
-#bg .ph{position:absolute;left:50%;top:52%;width:min(78vw,900px);aspect-ratio:1;transform:translate(-50%,-50%);filter:blur(28px) saturate(.8);opacity:.9}
-#bg img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(22px) saturate(.9);opacity:.85;display:none}
-#bg.has-photo img{display:block}#bg.has-photo .ph{display:none}
+/* fondo: tres capas de la misma foto; la cara queda enfocada y el resto se va desenfocando */
+#bg{position:fixed;inset:0;overflow:hidden;background:#7d2a1c;--c:46% 47%;--x:27vw;--y:31vw}
+#bg img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:30% 25%}
+#bg .b1{filter:blur(20px) saturate(.88)}
+#bg .b2{filter:blur(7px) saturate(.88);-webkit-mask-image:radial-gradient(ellipse calc(var(--x)*1.6) calc(var(--y)*1.5) at var(--c),#000 45%,transparent);mask-image:radial-gradient(ellipse calc(var(--x)*1.6) calc(var(--y)*1.5) at var(--c),#000 45%,transparent)}
+#bg .b3{filter:blur(2.6px) saturate(.88) contrast(1.06);-webkit-mask-image:radial-gradient(ellipse var(--x) var(--y) at var(--c),#000 50%,transparent);mask-image:radial-gradient(ellipse var(--x) var(--y) at var(--c),#000 50%,transparent)}
+@media(max-aspect-ratio:1/1){#bg{--c:50% 33%;--x:44vw;--y:25vh}}
 
 /* barra superior */
 #menubar{position:fixed;top:0;left:0;right:0;height:30px;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.45);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);z-index:5000;border-bottom:1px solid rgba(0,0,0,.05)}
@@ -157,10 +160,67 @@ button{font:inherit;color:inherit}
 .proj .meta{font-size:12px}
 .win .ttl{font-size:13px;font-weight:600}
 @media(max-width:700px){#dock{bottom:12px;gap:10px;padding:8px 12px}#desk.grid-m .ico{width:auto}#desk.grid-m .ico .th{width:72px;height:auto}}
+
+/* ===== estilo de la referencia ===== */
+.icw.ic-ai{border-radius:22%}.icw.ic-ai img,.app .icw.ic-ai img{width:130.6%;height:130.6%;max-width:none;margin:-15.2% 0 0 -15.3%}
+.icw{display:block;overflow:hidden}.icw img{display:block;width:100%;height:100%}
+#menubar .me{transform-origin:0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1);display:inline-block;white-space:nowrap}
+.ico.sel .th{outline:8px solid rgba(60,60,60,.35);outline-offset:0}
+.ico.sel{gap:11px}.ico.sel span{background:#0a55d0}
+#dock{background:rgba(120,110,108,.28);border:0;box-shadow:none;gap:14px;padding:12px 18px}
+#dock .app{width:42px;height:42px}
+#dock .sep{background:rgba(255,255,255,.4)}
+.app:focus-visible,.ico:focus-visible,.win button:focus-visible{outline:2px solid #0a84ff;outline-offset:3px}
+.win:not(.dlg){background:#efebea;border:0;border-radius:10px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 12px 40px rgba(0,0,0,.22)}
+.win:not(.dlg) .bar{height:32px;border:0;margin:0 10px;padding:0 4px;box-shadow:0 1px #c9c4c3}
+.win .ttl{text-align:left;font-size:13px;font-weight:500;margin:0 0 0 8px}
+.dots i{width:9px;height:9px}.dots{gap:5px}.dots i:first-child{position:relative}.dots i:first-child::after{content:"";position:absolute;inset:-10px -4px -10px -10px}
+.inf{padding:10px;font-size:13px;line-height:1.3;color:#111}
+.inf .hd{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.inf .hd .th{width:50px;height:50px;flex:none;overflow:hidden;border-radius:2px}.inf .hd .th svg{width:100%;height:100%;display:block}
+.inf .hd b,.inf .hd span{display:block}.inf .hd b{font-weight:700;margin-bottom:3px}.inf .hd .icw{height:100%}
+.inf .ds{background:#fff;color:#6b6b6b;margin:0 0 10px;padding:5px}
+.inf summary{cursor:pointer;list-style:none;padding:4px 0;font-weight:500}.inf summary::-webkit-details-marker{display:none}
+.inf summary::before{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 3px 2px;border:solid #8a8583;border-width:0 1px 1px 0;transform:rotate(-45deg)}
+.inf details[open]>summary::before{transform:rotate(45deg)}
+.inf .ty{padding:4px 0 6px 15px}
+.inf .pv{padding:8px 15px}
+.inf figure{margin:0 0 14px}.inf figure img{display:block;width:100%;border-radius:10px}
+.inf figcaption{background:#fff;color:#6b6b6b;padding:4px 5px;margin-top:6px}
+.inf .fl{list-style:none;margin:0;padding:0;background:#fff}.inf .fl li{display:flex;justify-content:space-between;gap:12px;padding:7px 8px}.inf .fl li:nth-child(even){background:#f5f3f2}.inf .fl span{overflow-wrap:anywhere}.inf .fl i{font-style:normal;color:#6b6b6b;white-space:nowrap}
+.inf .em{margin-top:12px;border:1px solid #c9c4c3;background:#fff;border-radius:5px;padding:5px 12px;cursor:pointer}
+.notes{min-height:0;height:100%}
+.notes nav{width:116px;background:none;padding:12px 10px;border-color:#d3cecd}
+.notes nav button{font-size:12.5px;font-weight:500;padding:7px 6px;border-radius:3px}.notes nav button+button{margin-top:3px}
+.notes nav button.on{background:#cbc6c5}
+.notes nav button small{font-size:12px;opacity:.6}
+.notes article{background:#fff;font-size:13px;line-height:1.3;padding:14px;font-weight:500}
+.notes li{padding:3px 0 3px 19px}.notes ul{margin:4px 0 16px}
+.notes li::before{left:0;top:5px;width:13px;height:13px;background:#f5a623 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'><path d='M3.6 6.8l2 2 3.8-4.4' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");box-shadow:none}
+.dlg{min-width:0;background:#2e2e2e;color:#eee;border:0;border-radius:9px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.dlg .bar{height:23px;border-color:#1f1f1f;background:#363636}.dlg .dots{display:none}
+.dlg .ttl{text-align:center;font-size:11px;font-weight:400;color:#cfcfcf;margin:0}
+.al{display:grid;grid-template-columns:38px 1fr;gap:12px 14px;padding:15px}
+.al .ai{width:38px;height:38px}.al .ai .icw,.al .ai svg{width:100%;height:100%;display:block}
+.al p{margin:0;font-size:12px;line-height:1.35}
+.al button{grid-column:1/-1;justify-self:end;border:0;border-radius:3px;background:#2d5fd0;color:#fff;font-size:12px;padding:5px 11px;cursor:pointer}.al button:hover{background:#3b6fe4}
+@media(max-width:700px){
+  #desk{bottom:138px}
+  #dock{width:min(340px,calc(100vw - 16px));flex-wrap:wrap;justify-content:center;overflow:visible;gap:10px 12px;padding:12px}
+  #dock .sep{display:none}
+  .win:not(.dlg){bottom:138px!important}
+  .win.dlg{left:50%!important;right:auto!important;top:30%!important;bottom:auto!important;width:min(350px,calc(100vw - 24px))!important;margin-left:calc(min(350px,100vw - 24px)/-2)}
+  .inf,.notes article{font-size:14.5px;line-height:1.42}
+  .notes li::before{top:7px}
+  .notes nav{width:auto;gap:4px;padding:8px}.notes nav button{flex:1;width:auto;white-space:nowrap;padding:10px 6px;font-size:14px}.notes nav button+button{margin:0}
+  .al p{font-size:14px}.al button{font-size:14px;padding:9px 14px}
+}
+@media(hover:none){#dock .app:hover{transform:none}.app .tip{display:none}.ico:hover .th{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="bg"><svg class="ph" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="g1" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#c9b8a6"/><stop offset=".55" stop-color="#8d7a6a"/><stop offset="1" stop-color="#3a3330"/></radialGradient></defs><ellipse cx="200" cy="150" rx="92" ry="110" fill="url(#g1)"/><path d="M110 120q90-95 180 0l6 26q-96-40-192 0z" fill="#c8c9d4"/><path d="M40 400q20-150 160-160q140 10 160 160z" fill="#2c2a2c"/></svg><img alt=""></div>
+<div id="bg" aria-hidden="true"><img class="b1" alt=""><img class="b2" alt=""><img class="b3" alt=""></div>
 
 <header id="menubar">
   <span class="me">Pablo Bravo</span>
@@ -177,28 +237,44 @@ button{font:inherit;color:inherit}
 /* ========= CONTENIDO (edita aquí) ========= */
 const SITE={
   name:"Pablo Bravo",
-  email:"tu-correo@gmail.com",          // ← tu correo
-  instagram:"https://instagram.com/",   // ← tu Instagram
+  email:"pablonatanael.b@gmail.com",
+  instagram:"https://www.instagram.com/pablobravohe/",
   photo:"img/IMG_5294.JPG.jpeg",                             // ← ruta a tu foto de fondo, ej: "img/retrato.jpg"
   role:{es:"Director de arte · Diseñador gráfico",en:"Art director · Graphic designer"}
 };
 const T={
-  es:{role:SITE.role.es,about:"Sobre mí",cv:"CV",interests:"Intereses",notes:"Notas",photos:"Fotos",all:"Todos los proyectos",
-      none:"Pronto habrá proyectos aquí.",errT:"Error",errB:"Demasiada creatividad",errP:"Se detectaron más ideas de las que caben en esta pantalla. Te recomendamos revisar todos los proyectos.",ok:"Ver proyectos",
-      mcHelp:"Haz clic para poner bloques, clic derecho (o mantener) para quitarlos.",mc:"Bloques",mail:"Correo",
-      info:"Información sobre: ",canDo:"Puedo hacer…",
-      aboutP:"Soy director de arte y diseñador gráfico. Me gusta transformar ideas en imágenes con carácter: portadas, identidades, piezas en movimiento y fotografía. Este es un texto de ejemplo; aquí irá tu presentación.",
-      skills:["Dirección de arte","Dirección creativa","Diseño gráfico","Identidad visual","Motion design","Edición de video","Fotografía","Portadas y merch","Tipografía","Web"],
-      ints:["Música","Cine","Tipografía","Moda","Fotografía análoga","Videojuegos"]},
-  en:{role:SITE.role.en,about:"About me",cv:"CV",interests:"Interests",notes:"Notes",photos:"Photos",all:"All projects",
-      none:"Projects coming soon.",errT:"Error",errB:"Too much creativity",errP:"More ideas were detected than fit on this screen. We recommend browsing all the projects.",ok:"See projects",
-      mcHelp:"Click to place blocks, right-click (or hold) to remove them.",mc:"Blocks",mail:"Mail",
-      info:"Information about: ",canDo:"I can do…",
-      aboutP:"I'm an art director and graphic designer. I like turning ideas into images with character: covers, identities, motion pieces and photography. This is placeholder text; your introduction goes here.",
-      skills:["Art direction","Creative direction","Graphic design","Visual identity","Motion design","Video editing","Photography","Covers & merch","Typography","Web"],
-      ints:["Music","Film","Typography","Fashion","Film photography","Video games"]}
+  es:{role:SITE.role.es,about:"Sobre mí",cv:"CV",interests:"Intereses",info:"Información sobre: ",det:"Detalles:",type:"Tipo: ",prev:"Vista previa:",can:"Puedo hacer…",
+    aboutP:"Diseñador gráfico bilingüe, director creativo y también el que graba, edita y colorea. Trabajo en branding y contenido digital, con experiencia en Chile y Estados Unidos.",
+    skills:["Diseño gráfico","Dirección de arte","Branding e identidad visual","Contenido para redes sociales","Motion graphics","Edición de video","Corrección de color y color grading","Filmmaking","Fotografía","Diseño de sonido","Livestreams","Merchandising","Diseño y desarrollo web","Agrandar el logo (si insistes)"],
+    ints:["Música","Cine","Tipografía","Moda","Fotografía análoga","Videojuegos","Color grading","Filmmaking","Diseño de sonido","Tecnologías nuevas","Renombrar capas (mentira)"],
+    photos:"Fotos",photosS:"Todo lo que sobrevivió a la versión 12",bin:"Papelera de ideas",binS:"Murieron para que otras pudieran vivir",empty:"Vaciar papelera",mc:"Bloques",mcHelp:"Haz clic para poner bloques, clic derecho (o mantener) para quitarlos."},
+  en:{role:SITE.role.en,about:"About me",cv:"CV",interests:"Interests",info:"Information about: ",det:"Details:",type:"Type: ",prev:"Preview:",can:"I can do…",
+    aboutP:"Bilingual graphic designer, creative director, and also the one who shoots, edits and grades. I work on branding and digital content, with experience in Chile and the United States.",
+    skills:["Graphic design","Art direction","Branding & visual identity","Social media content","Motion graphics","Video editing","Color correction & grading","Filmmaking","Photography","Sound design","Livestreams","Merchandising","Web design & development","Making the logo bigger (if you insist)"],
+    ints:["Music","Film","Typography","Fashion","Film photography","Video games","Color grading","Filmmaking","Sound design","New technology","Naming my layers (a lie)"],
+    photos:"Photos",photosS:"Everything that survived version 12",bin:"Bin of dead ideas",binS:"They died so others could live",empty:"Empty bin",mc:"Blocks",mcHelp:"Click to place blocks, right-click (or hold) to remove them."}
 };
-const CV=[["2025","Proyecto de ejemplo","Sample project"],["2024","Estudio / Cliente","Studio / Client"],["2023","Freelance","Freelance"],["2022","Formación","Education"]];
+const CV=[
+ [["Experiencia","Experience"],[
+  ["KYA Technologies – Director Creativo y Productor Audiovisual (2026–presente)","KYA Technologies – Creative Director & Audiovisual Producer (2026–present)"],
+  ["RG Company – Content Creator Specialist (feb–jul 2026)","RG Company – Content Creator Specialist (Feb–Jul 2026)"],
+  ["BezaClub, EE. UU. – Motion Graphics y Color Grading (2025–presente)","BezaClub, USA – Motion Graphics & Color Grading (2025–present)"],
+  ["CTUE Church, EE. UU. – Director de Multimedia, Diseñador Gráfico, Colorista y Editor (2022–2024)","CTUE Church, USA – Multimedia Director, Graphic Designer, Colorist & Editor (2022–2024)"],
+  ["Iglesia Cristo Tu Única Esperanza, Chile – Diseñador Gráfico y Camarógrafo (2014–2019)","Iglesia Cristo Tu Única Esperanza, Chile – Graphic Designer & Camera Operator (2014–2019)"]]],
+ [["Marcas","Brands"],[["KYA Technologies"],["DB Store"],["RG Music"],["RG Store"],["Futuro FC"],["Santi Prime"]]],
+ [["Educación","Education"],[
+  ["Fundamentals of Graphic Design, California Institute of the Arts (online, 2026)"],
+  ["Inmersión en inglés, Gateway Community College, New Haven (2024)","English immersion, Gateway Community College, New Haven (2024)"],
+  ["Enseñanza media, Liceo José Victorino Lastarria, Santiago (2021)","High school, Liceo José Victorino Lastarria, Santiago (2021)"]]],
+ [["Idiomas","Languages"],[["Español (nativo)","Spanish (native)"],["Inglés (B2)","English (B2)"]]]
+];
+/* Avisos del dock: [título, mensaje, botón] */
+const JOKES={
+ ae:["Adobe After Effects",{es:"El render termina en 3 minutos. Lleva cuatro horas diciendo lo mismo.",en:"Render finishes in 3 minutes. It has been saying that for four hours."},{es:"Ir por otro café",en:"Get another coffee"}],
+ pr:["Adobe Premiere Pro",{es:"Premiere se cerró inesperadamente. Aunque, a estas alturas, ya era bastante esperable.",en:"Premiere quit unexpectedly. Although, at this point, everyone saw it coming."},{es:"Fingir sorpresa",en:"Act surprised"}],
+ ai:["Adobe Illustrator",{es:"Este trazado tiene 14.382 puntos de ancla. ¿Quieres hablar de lo que pasó?",en:"This path has 14,382 anchor points. Do you want to talk about what happened?"},{es:"Prefiero que no",en:"I'd rather not"}]
+};
+const BIN=[["logo_mas_grande_v7.ai","2 MB"],["logo_un_poco_mas_grande_v8.ai","2 MB"],["afiche_con_comic_sans_era_ironia.psd","1,2 GB"],["reunion_que_pudo_ser_un_correo.mov","48 GB"],["algo_simple_pero_que_impacte.pdf","0 KB"],["pago_con_visibilidad.xlsx","$0"]];
 
 /* Proyectos: [título, cliente, tipo ES, tipo EN, herramientas, n° de imagen, descripción, formato] */
 const DS={
@@ -249,17 +325,16 @@ const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><p
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
 function openItem(d){d.folder?openGroup(d):openProject(d.i)}
+const pic=p=>'<figure><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"'+(p.ar?' style="aspect-ratio:'+p.ar+';object-fit:cover"':'')+'><figcaption>'+esc(p.t)+'</figcaption></figure>';
+function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div></details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados y campañas.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results and campaigns."},
  "RG Music":{es:"Piezas para RG Music: lanzamiento de RG Store y la serie de video Del sonido a la experiencia.",en:"Pieces for RG Music: the RG Store launch and the video series Del sonido a la experiencia."},
  "DB Store · KYA":{es:"Campañas y lanzamientos de producto para DB Store y KYA: Marani, Sire, Navidad y Black Friday.",en:"Campaigns and product launches for DB Store and KYA: Marani, Sire, Christmas and Black Friday."}
 };
 function openGroup(d){
-  const ps=d.list.map(i=>P[i]);const tools=[...new Set(ps.flatMap(p=>p.tools))];const cls=[...new Set(ps.map(p=>p.cl))];
-  const chip=x=>'<b>'+esc(x)+'</b>';
-  const imgs=ps.map(p=>'<div class="im"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy" style="width:100%;display:block'+(p.ar?';aspect-ratio:'+p.ar+';object-fit:cover':'')+'"></div>').join('');
-  const desc=GD[d.t]?GD[d.t][L]:ps[0].d[L];
-  openWin('g-'+d.t,d.t,'<div class="proj"><h2>'+esc(d.t)+'</h2><div class="meta">'+cls.map(chip).join('')+chip('2026')+chip(ps.length+(L==='es'?' piezas':' pieces'))+tools.map(chip).join('')+'</div><p>'+esc(desc)+'</p><div class="gal g2">'+imgs+'</div></div>',780,640);
+  const ps=d.list.map(i=>P[i]),u=a=>[...new Set(a)];
+  infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(ps[0],d.list[0]),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),b:ps.map(pic).join('')});
 }
 function layout(){
   const m=matchMedia('(max-width:700px)').matches, desk=$('#desk');
@@ -317,29 +392,40 @@ function focus(el){el.style.zIndex=++zTop+3000}
 function closeWin(id){if(wins[id]){wins[id].remove();delete wins[id];markDock()}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const top=Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top.dataset.id)}});
 
-function openProject(i){
-  const p=P[i];const imgs=p.imgs&&p.imgs.length?p.imgs.map(s=>`<div class="im"><img src="${esc(s)}" alt="" style="width:100%;display:block${p.ar?';aspect-ratio:'+p.ar+';object-fit:cover':''}"></div>`).join('')
-    :[0,1,2].map(n=>`<div class="im">${wide(p,i,n)}</div>`).join('');
-  openWin('p'+i,p.t,`<div class="proj"><h2>${esc(p.t)}</h2><div class="meta">${p.cl?`<b>${esc(p.cl)}</b>`:''}<b>${p.y}</b><b>${esc(L==='es'?p.k:p.ke)}</b>${p.tools.map(t=>`<b>${t}</b>`).join('')}</div><p>${esc(p.d[L])}</p><div class="gal">${imgs}</div></div>`,640,600);
-}
-function listWin(id,title,list){
-  const html=list.length?`<div class="grid">${list.map(i=>`<button data-i="${i}"><div class="th">${thumb(P[i],i)}</div><span>${esc(P[i].t)}</span></button>`).join('')}</div>`:`<div class="empty">${T[L].none}</div>`;
-  const w=openWin(id,title,html,640,480);
-  w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openProject(+b.dataset.i));
-}
+function openProject(i){const p=P[i];infoWin('p'+i,{t:p.t,s:p.cl,th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:pic(p)})}
+function openPhotos(){const t=T[L];infoWin('photos',{t:t.photos,s:t.photosS,th:icon('photos'),b:P.map(pic).join('')})}
 function openNotes(tab='about'){
-  const t=T[L];
-  const sec={about:`<h3>${t.info}${esc(SITE.name)}, ${esc(SITE.email)}</h3><p>${t.aboutP}</p><p><b>${t.canDo}</b></p><ul>${t.skills.map(s=>`<li>${s}</li>`).join('')}</ul>`,
-    cv:`<h3>${t.cv}</h3><dl class="cv">${CV.map(r=>`<dt>${r[0]}</dt><dd>${esc(L==='es'?r[1]:r[2])}</dd>`).join('')}</dl>`,
-    interests:`<h3>${t.interests}</h3><ul>${t.ints.map(s=>`<li>${s}</li>`).join('')}</ul>`};
-  const nav=[['about',t.about,t.skills.length],['cv',t.cv,CV.length],['interests',t.interests,'∞']];
-  const html=`<div class="notes"><nav>${nav.map(n=>`<button data-tab="${n[0]}" class="${n[0]===tab?'on':''}">${n[1]}<small>${n[2]}</small></button>`).join('')}</nav><article>${sec[tab]}</article></div>`;
-  const w=wins.notes;if(w){$('.body',w).innerHTML=html;focus(w)}else openWin('notes',t.notes,html,700,480);
+  const t=T[L],li=a=>'<ul>'+a.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>',tr=a=>L==='es'?a[0]:a[1]||a[0];
+  const sec={about:'<p>'+t.aboutP+'</p><p>'+t.can+'</p>'+li(t.skills),cv:CV.map(g=>'<p>'+tr(g[0])+'</p>'+li(g[1].map(tr))).join(''),interests:li(t.ints)};
+  const nav=[['about',t.about,t.skills.length],['cv',t.cv,CV.reduce((n,g)=>n+g[1].length,0)],['interests',t.interests,'∞']];
+  const html='<div class="notes"><nav>'+nav.map(n=>'<button data-tab="'+n[0]+'" class="'+(n[0]===tab?'on':'')+'">'+n[1]+'<small>'+n[2]+'</small></button>').join('')+'</nav><article>'+sec[tab]+'</article></div>';
+  const w=wins.notes;if(w){$('.body',w).innerHTML=html;focus(w)}else openWin('notes',t.info+SITE.name+', '+SITE.email,html,576,500);
   wins.notes.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openNotes(b.dataset.tab));
 }
+/* avisos oscuros */
+function alertWin(k,title,msg,btn,go){
+  if(wins[k]){focus(wins[k]);return wins[k]}
+  const w=openWin(k,title,'<div class="al"><div class="ai">'+icon(k)+'</div><p>'+esc(msg)+'</p><button>'+esc(btn)+'</button></div>',350,124);
+  w.classList.add('dlg');w.setAttribute('role','alertdialog');w.style.height='auto';
+  $('.al button',w).onclick=()=>go?go(w):closeWin(k);return w;
+}
+const joke=k=>{const j=JOKES[k];alertWin(k,j[0],j[1][L],j[2][L])};
+function openPs(){
+  let v=12;const es=L==='es',m=()=>(es?'¿Guardar los cambios en "final_FINAL_ahora_si_v':'Save changes to "final_FINAL_for_real_v')+v+'.psd"?',b=()=>(es?'Crear la v':'Create v')+(v+1);
+  alertWin('ps','Adobe Photoshop',m(),b(),w=>{if(++v>15){closeWin('ps');return}$('.al p',w).textContent=m();$('.al button',w).textContent=v===15?(es?'Volver a la v1':'Go back to v1'):b()});
+}
 function openError(){
-  const t=T[L];const w=openWin('err',t.errT,`<div class="alert">${ICON.err}<b>${t.errB}</b>${t.errP}<br><button>${t.ok}</button></div>`,380,300);
-  $('.alert button',w).onclick=()=>{closeWin('err');listWin('photos',T[L].all,P.map((_,i)=>i))};
+  let n=0;const es=L==='es',me=$('#menubar .me');
+  alertWin('err','Error',es?'El cliente pidió algo simple, pero que impacte. No se encontró ningún archivo con ese nombre.':'The client asked for something simple, yet impactful. No file with that name was found.',es?'Agrandar el logo':'Make the logo bigger',w=>{
+    if(++n>3){closeWin('err');me.style.transform='';return}
+    me.style.transform='scale('+[2,4,8][n-1]+')';
+    $('.al p',w).textContent=(es?['Mejor. ¿Y un poquito más grande?','Casi. ¿Se puede un pelito más?','Perfecto. Ahora volvamos a la primera versión.']:['Better. A tiny bit bigger?','Almost. Just a touch more?','Perfect. Now let us go back to the first version.'])[n-1];
+    if(n===3)$('.al button',w).textContent=es?'Rendirse':'Give up';
+  });
+}
+function openBin(){
+  const t=T[L],w=infoWin('bin',{t:t.bin,s:t.binS,th:icon('bin'),b:'<ul class="fl">'+BIN.map(f=>'<li><span>'+f[0]+'</span><i>'+f[1]+'</i></li>').join('')+'</ul><button class="em">'+t.empty+'</button>'});
+  $('.em',w).onclick=()=>alertWin('bin2',t.bin,L==='es'?'No se puede vaciar. El cliente acaba de pedir "la primera, la que te mandé al principio".':'Cannot empty the bin. The client just asked for "the first one, from the beginning".',L==='es'?'Respirar hondo':'Take a deep breath');
 }
 function openBlocks(){
   const t=T[L],N=16,S=18;
@@ -372,31 +458,27 @@ const ICON={
   mail:tile('#fff','<rect x="12" y="19" width="40" height="27" rx="4" fill="#f2f2f2" stroke="#d93025" stroke-width="3"/><path d="M13 21l19 14 19-14" fill="none" stroke="#d93025" stroke-width="3.5" stroke-linejoin="round"/>'),
   mc:tile('#5a3d2b','<path d="M14 24l18-9 18 9-18 9z" fill="#7cb342"/><path d="M14 24v18l18 9V33z" fill="#8d6e63"/><path d="M50 24v18l-18 9V33z" fill="#6d4c41"/><path d="M14 24l18 9 18-9" fill="none" stroke="#33691e" stroke-width="1.5"/><rect x="18" y="30" width="4" height="4" fill="#5d4037"/><rect x="40" y="36" width="4" height="4" fill="#4e342e"/>')
 };
-const byTool=tool=>P.map((p,i)=>p.tools.includes(tool)?i:-1).filter(i=>i>=0);
+ICON.bin=ICON.bin2='<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M15 16l7-9 9 4 8-6 10 10v6H15z" fill="#fff" stroke="#c4c8cc" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 7l4 9M39 5l-3 11M31 11l3 5" stroke="#c4c8cc" stroke-width="1.5"/><path d="M11 17h42l-5 41a4 4 0 0 1-4 3H20a4 4 0 0 1-4-3z" fill="#e6eaed" fill-opacity=".93" stroke="#b4babf" stroke-width="1.5"/><path d="M21 23l3 32M29 23l1 32M37 23l-1 32M44 23l-3 32" stroke="#bcc2c7" stroke-width="2" stroke-linecap="round"/><rect x="9" y="14" width="46" height="5" rx="2.5" fill="#f7f9fa" stroke="#b4babf" stroke-width="1.5"/></svg>';
+const icon=k=>IMGI[k]?'<span class="icw ic-'+k+'"><img src="img/icons/'+IMGI[k]+'" alt=""></span>':ICON[k];
 const DOCK=[
-  {k:'ae',n:{es:'Motion (Ae)',en:'Motion (Ae)'},go:()=>listWin('ae','Motion · Ae',byTool('Ae'))},
-  {k:'ps',n:{es:'Imagen (Ps)',en:'Image (Ps)'},go:()=>listWin('ps','Imagen · Ps',byTool('Ps'))},
-  {k:'pr',n:{es:'Video (Pr)',en:'Video (Pr)'},go:()=>listWin('pr','Video · Pr',byTool('Pr'))},
-  {k:'ai',n:{es:'Vector (Ai)',en:'Vector (Ai)'},go:()=>listWin('ai','Vector · Ai',byTool('Ai'))},
+  {k:'ae',n:'After Effects',go:()=>joke('ae')},{k:'ps',n:'Photoshop',go:openPs},{k:'pr',n:'Premiere Pro',go:()=>joke('pr')},{k:'ai',n:'Illustrator',go:()=>joke('ai')},{k:'err',n:'Error',go:openError},
   '|',
-  {k:'notes',n:{es:'Notas',en:'Notes'},go:()=>openNotes()},
-  {k:'photos',n:{es:'Fotos',en:'Photos'},go:()=>listWin('photos',T[L].all,P.map((_,i)=>i))},
-  {k:'ig',n:{es:'Instagram',en:'Instagram'},go:()=>open(SITE.instagram,'_blank','noopener')},
-  {k:'mail',n:{es:'Correo',en:'Mail'},go:()=>location.href='mailto:'+SITE.email},
+  {k:'notes',n:{es:'Notas',en:'Notes'},go:()=>openNotes()},{k:'photos',n:{es:'Fotos',en:'Photos'},go:openPhotos},
   '|',
-  {k:'mc',n:{es:'Bloques',en:'Blocks'},go:openBlocks}
-];
+  {k:'ig',n:'Instagram',go:()=>open(SITE.instagram,'_blank','noopener')},{k:'mail',n:{es:'Correo',en:'Mail'},go:()=>location.href='mailto:'+SITE.email},
+  '|',
+  {k:'mc',n:{es:'Bloques',en:'Blocks'},go:openBlocks},{k:'bin',n:{es:'Papelera',en:'Bin'},go:openBin}
+].map(a=>a.k&&typeof a.n==='string'?{...a,n:{es:a.n,en:a.n}}:a);
 /* íconos del dock con imagen (img/icons); los demás usan el dibujo */
 const IMGI={ae:'Adobe_After_Effects_CC_icon.svg.webp',ps:'Adobe_Photoshop_CC_icon.svg.webp',pr:'Adobe_Premiere_Pro_CC_icon.svg.webp',ai:'icono-software-adobe-illustrator_539007-181.avif',notes:'notes.png',photos:'photos.png',ig:'instagram.png',mail:'gmail.png',mc:'minecraft.png'};
 function buildDock(){
   const d=$('#dock');d.innerHTML='';
   DOCK.forEach(a=>{if(a==='|'){const s=document.createElement('span');s.className='sep';d.appendChild(s);return}
     const b=document.createElement('button');b.className='app';b.dataset.k=a.k;b.setAttribute('aria-label',a.n[L]);
-    b.innerHTML=(IMGI[a.k]?'<span class="icw ic-'+a.k+'"><img src="img/icons/'+IMGI[a.k]+'" alt=""></span>':ICON[a.k])+`<span class="tip">${a.n[L]}</span>`;b.onclick=a.go;d.appendChild(b)});
+    b.innerHTML=icon(a.k)+`<span class="tip">${a.n[L]}</span>`;b.onclick=a.go;d.appendChild(b)});
   markDock();
 }
-function markDock(){const map={ae:'ae',ps:'ps',pr:'pr',ai:'ai',err:'err',notes:'notes',photos:'photos',mc:'mc'};
-  document.querySelectorAll('#dock .app').forEach(b=>b.classList.toggle('open',!!wins[map[b.dataset.k]]))}
+function markDock(){document.querySelectorAll('#dock .app').forEach(b=>b.classList.toggle('open',!!wins[b.dataset.k]))}
 
 /* idioma */
 function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;
@@ -409,7 +491,7 @@ document.querySelectorAll('#menubar .lang button').forEach(b=>b.onclick=()=>setL
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString(L==='es'?'es-CL':'en-US',{weekday:'short',day:'numeric',month:'short'})+'  '+d.toLocaleTimeString(L==='es'?'es-CL':'en-US',{hour:'2-digit',minute:'2-digit'})}
 setInterval(tick,15000);
 
-if(SITE.photo){$('#bg img').src=SITE.photo;$('#bg').classList.add('has-photo')}
+if(SITE.photo){document.querySelectorAll('#bg img').forEach(i=>i.src=SITE.photo)}
 buildDesk();setLang(L);tick();
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(layout,120)});
 $('#desk').addEventListener('pointerdown',e=>{if(e.target.id==='desk')document.querySelectorAll('.ico.sel').forEach(x=>x.classList.remove('sel'))});
