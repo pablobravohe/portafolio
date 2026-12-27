@@ -324,12 +324,15 @@ P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Clip de prédica',en:'
 P.push({t:'BezaClub',cl:'BezaClub',s:{es:'Video inmobiliario',en:'Real estate video'},k:'Edición de video > Motion graphics > Color',ke:'Video editing > Motion graphics > Color',tools:['Pr'],imgs:[],vid:'img/bezaclub-01.mp4',at:5.35,ar:'9/16',y:2025,c:['#222','#888'],
   e:{es:['Año: 2025','Mi parte: todo, excepto la filmación'],en:['Year: 2025','My role: everything except filming']},
   d:{es:'Recorrido de una casa en venta, hecho para la productora BezaClub, en Estados Unidos.',en:'Tour of a house for sale, made for the production company BezaClub, in the United States.'}});
-P.push({t:'AIMAGEN',cl:'AIMAGEN',s:{es:'Video de lanzamiento',en:'Launch video'},k:'Filmación > Edición de video > Color',ke:'Filming > Video editing > Color',tools:['Pr'],imgs:[],vid:'img/aimagen-servicio-mujeres.mp4',at:26,ar:'16/9',y:2026,c:['#222','#888'],
+P.push({t:'Estreno servicio mujeres',cl:'AIMAGEN',s:{es:'Video de lanzamiento',en:'Launch video'},k:'Filmación > Edición de video > Color',ke:'Filming > Video editing > Color',tools:['Pr'],imgs:[],vid:'img/aimagen-servicio-mujeres.mp4',at:26,ar:'16/9',y:2026,c:['#222','#888'],
   e:{es:['Año: 2026','Mi parte: todo, incluida la cámara'],en:['Year: 2026','My role: everything, including camera']},
   d:{es:'Video para el estreno del servicio de mujeres de AIMAGEN.',en:'Video for the launch of the AIMAGEN women\'s service.'}});
 P.splice(P.findIndex(p=>p.t==='Partido vs Naval')+1,0,{t:'Gol',cl:'Futuro FC',k:'Animación de gol',ke:'Goal animation',tools:['Ae'],imgs:[],vid:'img/futuro-fc-gol.mp4',at:3.5,ar:'9/16',y:2026,c:['#222','#888'],
   e:{es:['Año: 2026'],en:['Year: 2026']},
   d:{es:'Animación para celebrar los goles de Futuro FC en redes sociales.',en:'Animation to celebrate Futuro FC goals on social media.'}});
+P.push({t:'Su imagen',cl:'AIMAGEN',k:'Video de marca',ke:'Brand film',tools:['Pr'],imgs:[],vid:'img/aimagen-su-imagen.mp4',at:19.5,ar:'1062/720',y:2026,c:['#222','#888'],
+  e:{es:['Año: 2026'],en:['Year: 2026']},
+  d:{es:'Video de marca para AIMAGEN: del ruido del mundo a la calma de la barbería.',en:'Brand film for AIMAGEN: from the noise of the world to the calm of the barbershop.'}});
 
 /* ========= MOTOR ========= */
 let L=(localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en'));
@@ -351,7 +354,7 @@ const frame=p=>'<video class="fr" src="'+esc(p.vid)+'#t='+(p.at||1)+'" muted pla
 const thumb=(p,i)=>p.vid?frame(p):p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:cover(p,i,false);
 
 /* íconos del escritorio: posiciones en nube. Los proyectos de un cliente en FOLDERS se agrupan en una carpeta */
-const FOLDERS={"Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store · KYA","Sire · DB Store":"DB Store · KYA","KYA":"DB Store · KYA"};
+const FOLDERS={"AIMAGEN":"AIMAGEN","Futuro FC":"Futuro FC","RG Music":"RG Music","RG Store":"RG Store","Marani · DB Store":"DB Store · KYA","Sire · DB Store":"DB Store · KYA","KYA":"DB Store · KYA"};
 const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v5H4z" fill="#4a9de0"/><rect x="4" y="15" width="56" height="33" rx="4" fill="#74bdf2"/><rect x="4" y="15" width="56" height="5" rx="2" fill="#9ad0f7"/></svg>';
 /* pieza que se usa como portada de cada proyecto (si no está aquí, es la primera) */
 const COVER={"DB Store · KYA":"KYA"};
@@ -373,6 +376,7 @@ function gallery(list){
 }
 function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div>'+(o.e||[]).map(x=>'<div class="ty">'+esc(x)+'</div>').join('')+'</details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
+ "AIMAGEN":{es:"Videos para AIMAGEN: el estreno de su servicio de mujeres y una pieza de marca.",en:"Videos for AIMAGEN: the launch of its women's service and a brand film."},
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados, campañas y animaciones de gol.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results, campaigns and goal animations."},
  "RG Music":{es:"Portada para Del sonido a la experiencia, la serie de video de RG Music.",en:"Cover for Del sonido a la experiencia, a video series by RG Music."},
  "RG Store":{es:"Lanzamiento de la tienda online y video del Training Taylor Chile.",en:"Online store launch and a video of the Taylor Chile training."},
@@ -401,7 +405,7 @@ function buildDesk(){
   items();const desk=$('#desk');desk.innerHTML='';
   D.forEach(d=>{
     const el=document.createElement('div');el.className='ico';el.tabIndex=0;
-    el.innerHTML='<div class="th'+(COVER[d.t]?' c45':!d.folder&&P[d.i].vid&&ratio(P[d.i])>1.2?' wide':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    el.innerHTML='<div class="th'+(COVER[d.t]?' c45':(p=>p.vid&&ratio(p)>1.2)(P[d.folder?cov(d):d.i])?' wide':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
     d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
