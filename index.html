@@ -258,12 +258,12 @@ const T={
     aboutP:"Diseñador gráfico bilingüe, director creativo y también el que graba, edita y colorea. Trabajo en branding y contenido digital, con experiencia en Chile y Estados Unidos.",
     skills:["Diseño gráfico","Dirección de arte","Branding e identidad visual","Contenido para redes sociales","Motion graphics","Edición de video","Corrección de color y color grading","Filmmaking","Fotografía","Diseño de sonido","Manejo de redes sociales","Merchandising","Creación de sitios web y diseño UI/UX","Agrandar el logo (si insistes)"],
     ints:["Música","Cine","Tipografía","Moda","Fotografía análoga","Videojuegos","Color grading","Filmmaking","Diseño de sonido","Tecnologías nuevas","Renombrar capas (mentira)"],
-    photos:"Fotos",photosS:"Los diseños fueron desalojados",photosE:"Revelando el rollo… Vuelve pronto.",bin:"Papelera de ideas",binS:"Murieron para que otras pudieran vivir",empty:"Vaciar papelera",mc:"Bloques",mcHelp:"Haz clic para poner bloques, clic derecho (o mantener) para quitarlos."},
+    photos:"Fotos",photosS:"Pruebas de que a veces suelto el Photoshop",photosE:"Revelando el rollo… Vuelve pronto.",bin:"Papelera de ideas",binS:"Murieron para que otras pudieran vivir",empty:"Vaciar papelera",mc:"Bloques",mcHelp:"Haz clic para poner bloques, clic derecho (o mantener) para quitarlos."},
   en:{role:SITE.role.en,about:"About me",cv:"CV",interests:"Interests",info:"Information about: ",det:"Details:",type:"Type: ",prev:"Preview:",can:"I can do…",
     aboutP:"Bilingual graphic designer, creative director, and also the one who shoots, edits and grades. I work on branding and digital content, with experience in Chile and the United States.",
     skills:["Graphic design","Art direction","Branding & visual identity","Social media content","Motion graphics","Video editing","Color correction & grading","Filmmaking","Photography","Sound design","Social media management","Merchandising","Website creation & UI/UX design","Making the logo bigger (if you insist)"],
     ints:["Music","Film","Typography","Fashion","Film photography","Video games","Color grading","Filmmaking","Sound design","New technology","Naming my layers (a lie)"],
-    photos:"Photos",photosS:"The designs have been evicted",photosE:"Developing the film… Come back soon.",bin:"Bin of dead ideas",binS:"They died so others could live",empty:"Empty bin",mc:"Blocks",mcHelp:"Click to place blocks, right-click (or hold) to remove them."}
+    photos:"Photos",photosS:"Proof that I sometimes step away from Photoshop",photosE:"Developing the film… Come back soon.",bin:"Bin of dead ideas",binS:"They died so others could live",empty:"Empty bin",mc:"Blocks",mcHelp:"Click to place blocks, right-click (or hold) to remove them."}
 };
 const CV=[
  [["Experiencia","Experience"],[
@@ -445,7 +445,13 @@ function closeWin(id){if(wins[id]){wins[id].remove();delete wins[id];markDock()}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const top=Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top.dataset.id)}});
 
 function openProject(i){const p=P[i];infoWin('p'+i,{t:p.t,s:p.s?p.s[L]:p.cl,e:p.e&&p.e[L],th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:gallery([i])})}
-function openPhotos(){const t=T[L];infoWin('photos',{t:t.photos,s:t.photosS,th:icon('photos'),b:'<div class="empty">'+t.photosE+'</div>'})}
+function openPhotos(){const t=T[L];infoWin('photos',{t:t.photos,s:t.photosS,th:icon('photos'),b:fotoRows()});
+  wins.photos.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=FOTOS[+b.dataset.f];infoWin('foto'+b.dataset.f,{t:f.t[L],s:t.photos,th:'<img src="'+f.src+'" alt="" style="width:100%;height:100%;object-fit:cover">',b:'<div class="pc" style="--r:'+f.r+'"><img src="'+f.src+'" alt="'+esc(f.t[L])+'"></div>'})});
+}
+/* fotos de la app Fotos: archivo, proporción y título; FROWS dice cuántas van en cada fila */
+const FOTOS=[['foto-01','d&b audiotechnik','d&b audiotechnik'],['foto-04','d&b CCL8','d&b CCL8'],['foto-02','Arreglo lineal','Line array'],['foto-03','Macro','Macro'],['foto-05','CCL8, de cerca','CCL8, up close']].map(f=>({src:'img/'+f[0]+'.jpg',r:.8,t:{es:f[1],en:f[2]}}));
+const FROWS=[2,3];
+function fotoRows(){let i=0;return FROWS.map(n=>'<div class="row">'+FOTOS.slice(i,i+=n).map((f,k)=>'<button class="pc" data-f="'+(i-n+k)+'" title="'+esc(f.t[L])+'" style="--r:'+f.r+'"><img src="'+f.src+'" alt="'+esc(f.t[L])+'" loading="lazy"></button>').join('')+'</div>').join('')}
 function openNotes(tab='about'){
   const t=T[L],li=a=>'<ul>'+a.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>',tr=a=>L==='es'?a[0]:a[1]||a[0];
   const sec={about:'<p>'+t.aboutP+'</p><p>'+t.can+'</p>'+li(t.skills),cv:CV.map(g=>'<p>'+tr(g[0])+'</p>'+li(g[1].map(tr))).join(''),interests:li(t.ints)};
