@@ -145,7 +145,7 @@ button{font:inherit;color:inherit}
 .ico{width:120px;gap:5px}
 .ico .th{width:60px;height:auto;border-radius:2px;box-shadow:none;background:none}
 .ico .th.c45 img{aspect-ratio:4/5;object-fit:cover!important}
-.ico .th .fr{aspect-ratio:4/5;height:auto;object-position:50% 32%}
+.ico .th .fr{aspect-ratio:9/16;height:auto}
 .ico .th img{height:auto!important;object-fit:initial!important}
 .ico:hover .th{transform:scale(1.04)}
 .ico span{font-size:13px;font-weight:700;letter-spacing:0;line-height:1.2;color:#fffefc;text-shadow:1px 1px 2px rgba(0,0,0,.5);padding:1px 3px}
@@ -314,7 +314,10 @@ const P=[
 /* Videos: vid = archivo, at = segundo que se usa como portada */
 P.push({t:'Training Taylor Chile',cl:'RG Store',k:'Video para redes',ke:'Social media video',tools:['Pr'],imgs:[],vid:'img/rg-store-taylor.mp4',at:.1,ar:'9/16',y:2026,c:['#222','#888'],
   d:{es:'Video del Training Taylor Chile con Juan Lopera, para RG Store.',en:'Video of the Taylor Chile training with Juan Lopera, for RG Store.'}});
-P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Clip de prédica',en:'Sermon clip'},k:'Edición de video > Color > Subtítulos',ke:'Video editing > Color > Subtitles',tools:['Pr'],imgs:[],vid:'img/jonathan-mendoza.mp4',at:22.5,ar:'9/16',y:2026,c:['#222','#888'],
+P.splice(2,0,{t:'Unboxing MIR880F (video)',cl:'Marani · DB Store',k:'Video de producto',ke:'Product video',tools:['Pr'],imgs:[],vid:'img/dbstore-unboxing-mir880f.mp4',at:1.4,ar:'9/16',y:2026,c:['#222','#888'],
+  e:{es:['Año: 2026','Mi parte: grabación, edición y todo lo demás'],en:['Year: 2026','My role: filming, editing and everything else']},
+  d:{es:'Unboxing del procesador Marani MIR880F para DB Store.',en:'Unboxing of the Marani MIR880F processor for DB Store.'}});
+P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Clip de prédica',en:'Sermon clip'},k:'Edición de video > Color > Subtítulos',ke:'Video editing > Color > Subtitles',tools:['Pr'],imgs:[],vid:'img/jonathan-mendoza.mp4',at:2.2,ar:'9/16',y:2026,c:['#222','#888'],
   e:{es:['Año: 2026','Mi parte: edición, color, subtítulos y cortes'],en:['Year: 2026','My role: editing, color, subtitles and cuts']},
   d:{es:'Clip vertical de una prédica de Jonathan Mendoza, editado para redes sociales.',en:'Vertical clip of a sermon by Jonathan Mendoza, edited for social media.'}});
 
