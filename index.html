@@ -15,13 +15,13 @@
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#e9e9ec;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 
-/* fondo: tres capas de la misma foto; la cara queda enfocada y el resto se va desenfocando */
-#bg{position:fixed;inset:0;overflow:hidden;background:#7d2a1c;--c:46% 47%;--x:27vw;--y:31vw}
-#bg img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:30% 25%}
-#bg .b1{filter:blur(20px) saturate(.88)}
-#bg .b2{filter:blur(7px) saturate(.88);-webkit-mask-image:radial-gradient(ellipse calc(var(--x)*1.6) calc(var(--y)*1.5) at var(--c),#000 45%,transparent);mask-image:radial-gradient(ellipse calc(var(--x)*1.6) calc(var(--y)*1.5) at var(--c),#000 45%,transparent)}
-#bg .b3{filter:blur(2.6px) saturate(.88) contrast(1.06);-webkit-mask-image:radial-gradient(ellipse var(--x) var(--y) at var(--c),#000 50%,transparent);mask-image:radial-gradient(ellipse var(--x) var(--y) at var(--c),#000 50%,transparent)}
-@media(max-aspect-ratio:1/1){#bg{--c:50% 33%;--x:44vw;--y:25vh}}
+/* fondo: tres capas de la misma foto. El foco está en la cabeza (--c, en % de la foto) y se pierde hacia abajo */
+#bg{position:fixed;inset:0;overflow:hidden;background:#7d2a1c}
+#bg div{--w:max(104vw,58.6vh);--c:44% 25%;position:absolute;width:var(--w);aspect-ratio:223/396;left:calc((100vw - var(--w))*.4);top:calc((100vh - var(--w)*1.776)*.36)}
+#bg img{position:absolute;inset:0;width:100%;height:100%}
+#bg .b1{filter:blur(calc(var(--w)*.015)) saturate(.88)}
+#bg .b2{filter:blur(calc(var(--w)*.0042)) saturate(.88);-webkit-mask-image:radial-gradient(ellipse 58% 30% at var(--c),#000 50%,transparent);mask-image:radial-gradient(ellipse 58% 30% at var(--c),#000 50%,transparent)}
+#bg .b3{filter:blur(calc(var(--w)*.0018)) saturate(.88) contrast(1.06);-webkit-mask-image:radial-gradient(ellipse 38% 13% at var(--c),#000 45%,transparent);mask-image:radial-gradient(ellipse 38% 13% at var(--c),#000 45%,transparent)}
 
 /* barra superior */
 #menubar{position:fixed;top:0;left:0;right:0;height:30px;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.45);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);z-index:5000;border-bottom:1px solid rgba(0,0,0,.05)}
@@ -185,8 +185,11 @@ button{font:inherit;color:inherit}
 .inf details[open]>summary::before{transform:rotate(45deg)}
 .inf .ty{padding:4px 0 6px 15px}
 .inf .pv{padding:8px 15px}
-.inf figure{margin:0 0 14px}.inf figure img{display:block;width:100%;border-radius:10px}
-.inf figcaption{background:#fff;color:#6b6b6b;padding:4px 5px;margin-top:6px}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.pc{flex:calc(var(--r)*100) 1 0;min-width:0;aspect-ratio:var(--r);padding:0;border:0;border-radius:10px;overflow:hidden;background:#dcd7d6;display:block}
+button.pc{cursor:zoom-in}.pc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}button.pc:hover img{transform:scale(1.03)}
+.inf .ty a{color:#0a55d0}
+.icw.ic-bin,.icw.ic-bin2,#dock .icw.ic-bin{overflow:visible}.icw.ic-bin img,.icw.ic-bin2 img{object-fit:contain}
 .inf .fl{list-style:none;margin:0;padding:0;background:#fff}.inf .fl li{display:flex;justify-content:space-between;gap:12px;padding:7px 8px}.inf .fl li:nth-child(even){background:#f5f3f2}.inf .fl span{overflow-wrap:anywhere}.inf .fl i{font-style:normal;color:#6b6b6b;white-space:nowrap}
 .inf .em{margin-top:12px;border:1px solid #c9c4c3;background:#fff;border-radius:5px;padding:5px 12px;cursor:pointer}
 .notes{min-height:0;height:100%}
@@ -206,7 +209,7 @@ button{font:inherit;color:inherit}
 .al button{grid-column:1/-1;justify-self:end;border:0;border-radius:3px;background:#2d5fd0;color:#fff;font-size:12px;padding:5px 11px;cursor:pointer}.al button:hover{background:#3b6fe4}
 @media(max-width:700px){
   #desk{bottom:138px}
-  #dock{width:min(340px,calc(100vw - 16px));flex-wrap:wrap;justify-content:center;overflow:visible;gap:10px 12px;padding:12px}
+  #dock{width:min(300px,calc(100vw - 16px));flex-wrap:wrap;justify-content:center;overflow:visible;gap:10px 12px;padding:12px}
   #dock .sep{display:none}
   .win:not(.dlg){bottom:138px!important}
   .win.dlg{left:50%!important;right:auto!important;top:30%!important;bottom:auto!important;width:min(350px,calc(100vw - 24px))!important;margin-left:calc(min(350px,100vw - 24px)/-2)}
@@ -220,7 +223,7 @@ button{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div id="bg" aria-hidden="true"><img class="b1" alt=""><img class="b2" alt=""><img class="b3" alt=""></div>
+<div id="bg" aria-hidden="true"><div><img class="b1" alt=""><img class="b2" alt=""><img class="b3" alt=""></div></div>
 
 <header id="menubar">
   <span class="me">Pablo Bravo</span>
@@ -239,20 +242,21 @@ const SITE={
   name:"Pablo Bravo",
   email:"pablonatanael.b@gmail.com",
   instagram:"https://www.instagram.com/pablobravohe/",
+  minecraft:"",                        // ← tu ID de Minecraft
   photo:"img/IMG_5294.JPG.jpeg",                             // ← ruta a tu foto de fondo, ej: "img/retrato.jpg"
   role:{es:"Director de arte · Diseñador gráfico",en:"Art director · Graphic designer"}
 };
 const T={
   es:{role:SITE.role.es,about:"Sobre mí",cv:"CV",interests:"Intereses",info:"Información sobre: ",det:"Detalles:",type:"Tipo: ",prev:"Vista previa:",can:"Puedo hacer…",
     aboutP:"Diseñador gráfico bilingüe, director creativo y también el que graba, edita y colorea. Trabajo en branding y contenido digital, con experiencia en Chile y Estados Unidos.",
-    skills:["Diseño gráfico","Dirección de arte","Branding e identidad visual","Contenido para redes sociales","Motion graphics","Edición de video","Corrección de color y color grading","Filmmaking","Fotografía","Diseño de sonido","Livestreams","Merchandising","Diseño y desarrollo web","Agrandar el logo (si insistes)"],
+    skills:["Diseño gráfico","Dirección de arte","Branding e identidad visual","Contenido para redes sociales","Motion graphics","Edición de video","Corrección de color y color grading","Filmmaking","Fotografía","Diseño de sonido","Manejo de redes sociales","Merchandising","Creación de sitios web y diseño UI/UX","Agrandar el logo (si insistes)"],
     ints:["Música","Cine","Tipografía","Moda","Fotografía análoga","Videojuegos","Color grading","Filmmaking","Diseño de sonido","Tecnologías nuevas","Renombrar capas (mentira)"],
-    photos:"Fotos",photosS:"Todo lo que sobrevivió a la versión 12",bin:"Papelera de ideas",binS:"Murieron para que otras pudieran vivir",empty:"Vaciar papelera",mc:"Bloques",mcHelp:"Haz clic para poner bloques, clic derecho (o mantener) para quitarlos."},
+    photos:"Fotos",photosS:"Los diseños fueron desalojados",photosE:"Revelando el rollo… Vuelve pronto.",bin:"Papelera de ideas",binS:"Murieron para que otras pudieran vivir",empty:"Vaciar papelera",mc:"Bloques",mcHelp:"Haz clic para poner bloques, clic derecho (o mantener) para quitarlos."},
   en:{role:SITE.role.en,about:"About me",cv:"CV",interests:"Interests",info:"Information about: ",det:"Details:",type:"Type: ",prev:"Preview:",can:"I can do…",
     aboutP:"Bilingual graphic designer, creative director, and also the one who shoots, edits and grades. I work on branding and digital content, with experience in Chile and the United States.",
-    skills:["Graphic design","Art direction","Branding & visual identity","Social media content","Motion graphics","Video editing","Color correction & grading","Filmmaking","Photography","Sound design","Livestreams","Merchandising","Web design & development","Making the logo bigger (if you insist)"],
+    skills:["Graphic design","Art direction","Branding & visual identity","Social media content","Motion graphics","Video editing","Color correction & grading","Filmmaking","Photography","Sound design","Social media management","Merchandising","Website creation & UI/UX design","Making the logo bigger (if you insist)"],
     ints:["Music","Film","Typography","Fashion","Film photography","Video games","Color grading","Filmmaking","Sound design","New technology","Naming my layers (a lie)"],
-    photos:"Photos",photosS:"Everything that survived version 12",bin:"Bin of dead ideas",binS:"They died so others could live",empty:"Empty bin",mc:"Blocks",mcHelp:"Click to place blocks, right-click (or hold) to remove them."}
+    photos:"Photos",photosS:"The designs have been evicted",photosE:"Developing the film… Come back soon.",bin:"Bin of dead ideas",binS:"They died so others could live",empty:"Empty bin",mc:"Blocks",mcHelp:"Click to place blocks, right-click (or hold) to remove them."}
 };
 const CV=[
  [["Experiencia","Experience"],[
@@ -261,6 +265,7 @@ const CV=[
   ["BezaClub, EE. UU. – Motion Graphics y Color Grading (2025–presente)","BezaClub, USA – Motion Graphics & Color Grading (2025–present)"],
   ["CTUE Church, EE. UU. – Director de Multimedia, Diseñador Gráfico, Colorista y Editor (2022–2024)","CTUE Church, USA – Multimedia Director, Graphic Designer, Colorist & Editor (2022–2024)"],
   ["Iglesia Cristo Tu Única Esperanza, Chile – Diseñador Gráfico y Camarógrafo (2014–2019)","Iglesia Cristo Tu Única Esperanza, Chile – Graphic Designer & Camera Operator (2014–2019)"]]],
+ [["Diseño y desarrollo web","Web design & development"],[["Creación de sitios web: diseño, código y publicación","Website creation: design, code and launch"],["Diseño web UI/UX","UI/UX web design"]]],
  [["Marcas","Brands"],[["KYA Technologies"],["DB Store"],["RG Music"],["RG Store"],["Futuro FC"],["Santi Prime"]]],
  [["Educación","Education"],[
   ["Fundamentals of Graphic Design, California Institute of the Arts (online, 2026)"],
@@ -325,8 +330,17 @@ const FOLDER_SVG='<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><p
 let D=[];
 function items(){D=[];const seen={};P.forEach((p,i)=>{const f=FOLDERS[p.cl];if(f){if(seen[f]===undefined){seen[f]=D.length;D.push({t:f,folder:true,list:[]})}D[seen[f]].list.push(i)}else D.push({t:p.t,i})})}
 function openItem(d){d.folder?openGroup(d):openProject(d.i)}
-const pic=p=>'<figure><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"'+(p.ar?' style="aspect-ratio:'+p.ar+';object-fit:cover"':'')+'><figcaption>'+esc(p.t)+'</figcaption></figure>';
-function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div></details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
+/* galería: cada fila se arma según la forma de las piezas. Horizontales y cuadradas van solas; verticales, acompañadas */
+const TALL=['02','04','07','10','15'];
+const ratio=p=>{if(p.ar)return p.ar.split('/').reduce((a,b)=>a/b);const n=p.imgs[0].match(/(\d+)\.jpg/)[1];return n==='08'?1:TALL.includes(n)?9/16:4/5};
+const pic=(i,go)=>{const p=P[i],r=ratio(p).toFixed(4);return '<'+(go?'button data-i="'+i+'" title="'+esc(p.t)+'"':'div')+' class="pc" style="--r:'+r+'"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.t)+'" loading="lazy"></'+(go?'button':'div')+'>'};
+function gallery(list){
+  const F={1:[1],2:[2],3:[1,2],4:[2,2],5:[2,3],6:[2,1,3],7:[2,3,2]},rows=[];let v=[];
+  const flush=()=>{while(v.length){const f=F[Math.min(v.length,7)];for(const n of f)rows.push(v.splice(0,n))}};
+  list.forEach(i=>{if(ratio(P[i])>=1){flush();rows.push([i])}else v.push(i)});flush();
+  return rows.map(r=>'<div class="row">'+r.map(i=>pic(i,list.length>1)).join('')+'</div>').join('');
+}
+function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div></details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados y campañas.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results and campaigns."},
  "RG Music":{es:"Piezas para RG Music: lanzamiento de RG Store y la serie de video Del sonido a la experiencia.",en:"Pieces for RG Music: the RG Store launch and the video series Del sonido a la experiencia."},
@@ -334,7 +348,8 @@ const GD={
 };
 function openGroup(d){
   const ps=d.list.map(i=>P[i]),u=a=>[...new Set(a)];
-  infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(ps[0],d.list[0]),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),b:ps.map(pic).join('')});
+  const w=infoWin('g-'+d.t,{t:d.t,s:u(ps.flatMap(p=>p.cl.split(' · '))).filter(c=>c!==d.t).join(', ')||'2026',th:thumb(ps[0],d.list[0]),d:GD[d.t]?GD[d.t][L]:ps[0].d[L],k:u(ps.map(p=>L==='es'?p.k:p.ke)).join(' > '),b:gallery(d.list)});
+  w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openProject(+b.dataset.i));
 }
 function layout(){
   const m=matchMedia('(max-width:700px)').matches, desk=$('#desk');
@@ -392,8 +407,8 @@ function focus(el){el.style.zIndex=++zTop+3000}
 function closeWin(id){if(wins[id]){wins[id].remove();delete wins[id];markDock()}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const top=Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top.dataset.id)}});
 
-function openProject(i){const p=P[i];infoWin('p'+i,{t:p.t,s:p.cl,th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:pic(p)})}
-function openPhotos(){const t=T[L];infoWin('photos',{t:t.photos,s:t.photosS,th:icon('photos'),b:P.map(pic).join('')})}
+function openProject(i){const p=P[i];infoWin('p'+i,{t:p.t,s:p.cl,th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:gallery([i])})}
+function openPhotos(){const t=T[L];infoWin('photos',{t:t.photos,s:t.photosS,th:icon('photos'),b:'<div class="empty">'+t.photosE+'</div>'})}
 function openNotes(tab='about'){
   const t=T[L],li=a=>'<ul>'+a.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>',tr=a=>L==='es'?a[0]:a[1]||a[0];
   const sec={about:'<p>'+t.aboutP+'</p><p>'+t.can+'</p>'+li(t.skills),cv:CV.map(g=>'<p>'+tr(g[0])+'</p>'+li(g[1].map(tr))).join(''),interests:li(t.ints)};
@@ -414,22 +429,16 @@ function openPs(){
   let v=12;const es=L==='es',m=()=>(es?'¿Guardar los cambios en "final_FINAL_ahora_si_v':'Save changes to "final_FINAL_for_real_v')+v+'.psd"?',b=()=>(es?'Crear la v':'Create v')+(v+1);
   alertWin('ps','Adobe Photoshop',m(),b(),w=>{if(++v>15){closeWin('ps');return}$('.al p',w).textContent=m();$('.al button',w).textContent=v===15?(es?'Volver a la v1':'Go back to v1'):b()});
 }
-function openError(){
-  let n=0;const es=L==='es',me=$('#menubar .me');
-  alertWin('err','Error',es?'El cliente pidió algo simple, pero que impacte. No se encontró ningún archivo con ese nombre.':'The client asked for something simple, yet impactful. No file with that name was found.',es?'Agrandar el logo':'Make the logo bigger',w=>{
-    if(++n>3){closeWin('err');me.style.transform='';return}
-    me.style.transform='scale('+[2,4,8][n-1]+')';
-    $('.al p',w).textContent=(es?['Mejor. ¿Y un poquito más grande?','Casi. ¿Se puede un pelito más?','Perfecto. Ahora volvamos a la primera versión.']:['Better. A tiny bit bigger?','Almost. Just a touch more?','Perfect. Now let us go back to the first version.'])[n-1];
-    if(n===3)$('.al button',w).textContent=es?'Rendirse':'Give up';
-  });
-}
 function openBin(){
   const t=T[L],w=infoWin('bin',{t:t.bin,s:t.binS,th:icon('bin'),b:'<ul class="fl">'+BIN.map(f=>'<li><span>'+f[0]+'</span><i>'+f[1]+'</i></li>').join('')+'</ul><button class="em">'+t.empty+'</button>'});
   $('.em',w).onclick=()=>alertWin('bin2',t.bin,L==='es'?'No se puede vaciar. El cliente acaba de pedir "la primera, la que te mandé al principio".':'Cannot empty the bin. The client just asked for "the first one, from the beginning".',L==='es'?'Respirar hondo':'Take a deep breath');
 }
 function openBlocks(){
   const t=T[L],N=16,S=18;
-  const w=openWin('mc',t.mc,`<div class="mc"><canvas width="${N*S}" height="${N*S}"></canvas><div class="pal"></div>${t.mcHelp}</div>`,360,470);
+  const es=L==='es',w=infoWin('mc',{t:'Minecraft',s:es?'Un referente muy serio':'A very serious influence',th:icon('mc'),
+    d:es?'Otros diseñadores citan a la Bauhaus. Pablo, cuando puede, juega Minecraft: ejercita la inspiración creativa a base de píxeles y cuadrados. Ahora está trabajando, pero si quieres jugar con él, aquí abajo está su ID.':'Other designers quote the Bauhaus. Pablo, whenever he can, plays Minecraft: he trains his creative inspiration with pixels and squares. He is working right now, but if you want to play with him, his ID is below.',
+    r:[[es?'Estado':'Status',es?'Trabajando (eso dice)':'Working (so he says)'],['ID',SITE.minecraft?esc(SITE.minecraft):(es?'secreto de estado. <a href="mailto:'+SITE.email+'?subject=Minecraft">Pídeselo por correo</a>':'classified. <a href="mailto:'+SITE.email+'?subject=Minecraft">Ask him by email</a>')],[es?'Paleta favorita':'Favourite palette',es?'Tierra, piedra y pánico al creeper':'Dirt, stone and fear of creepers']],
+    b:'<div class="mc"><canvas width="'+N*S+'" height="'+N*S+'"></canvas><div class="pal"></div>'+t.mcHelp+'</div>'});
   const cv=$('canvas',w),x=cv.getContext('2d'),pal=$('.pal',w);
   const cols=['#6ab04c','#8d5524','#7f8c8d','#f6e58d','#2d3436','#e17055'];let cur=0;
   const g=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>r>=12?(r===12?0:1):-1));
@@ -458,19 +467,18 @@ const ICON={
   mail:tile('#fff','<rect x="12" y="19" width="40" height="27" rx="4" fill="#f2f2f2" stroke="#d93025" stroke-width="3"/><path d="M13 21l19 14 19-14" fill="none" stroke="#d93025" stroke-width="3.5" stroke-linejoin="round"/>'),
   mc:tile('#5a3d2b','<path d="M14 24l18-9 18 9-18 9z" fill="#7cb342"/><path d="M14 24v18l18 9V33z" fill="#8d6e63"/><path d="M50 24v18l-18 9V33z" fill="#6d4c41"/><path d="M14 24l18 9 18-9" fill="none" stroke="#33691e" stroke-width="1.5"/><rect x="18" y="30" width="4" height="4" fill="#5d4037"/><rect x="40" y="36" width="4" height="4" fill="#4e342e"/>')
 };
-ICON.bin=ICON.bin2='<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M15 16l7-9 9 4 8-6 10 10v6H15z" fill="#fff" stroke="#c4c8cc" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 7l4 9M39 5l-3 11M31 11l3 5" stroke="#c4c8cc" stroke-width="1.5"/><path d="M11 17h42l-5 41a4 4 0 0 1-4 3H20a4 4 0 0 1-4-3z" fill="#e6eaed" fill-opacity=".93" stroke="#b4babf" stroke-width="1.5"/><path d="M21 23l3 32M29 23l1 32M37 23l-1 32M44 23l-3 32" stroke="#bcc2c7" stroke-width="2" stroke-linecap="round"/><rect x="9" y="14" width="46" height="5" rx="2.5" fill="#f7f9fa" stroke="#b4babf" stroke-width="1.5"/></svg>';
 const icon=k=>IMGI[k]?'<span class="icw ic-'+k+'"><img src="img/icons/'+IMGI[k]+'" alt=""></span>':ICON[k];
 const DOCK=[
-  {k:'ae',n:'After Effects',go:()=>joke('ae')},{k:'ps',n:'Photoshop',go:openPs},{k:'pr',n:'Premiere Pro',go:()=>joke('pr')},{k:'ai',n:'Illustrator',go:()=>joke('ai')},{k:'err',n:'Error',go:openError},
+  {k:'ae',n:'After Effects',go:()=>joke('ae')},{k:'ps',n:'Photoshop',go:openPs},{k:'pr',n:'Premiere Pro',go:()=>joke('pr')},{k:'ai',n:'Illustrator',go:()=>joke('ai')},
   '|',
   {k:'notes',n:{es:'Notas',en:'Notes'},go:()=>openNotes()},{k:'photos',n:{es:'Fotos',en:'Photos'},go:openPhotos},
   '|',
   {k:'ig',n:'Instagram',go:()=>open(SITE.instagram,'_blank','noopener')},{k:'mail',n:{es:'Correo',en:'Mail'},go:()=>location.href='mailto:'+SITE.email},
   '|',
-  {k:'mc',n:{es:'Bloques',en:'Blocks'},go:openBlocks},{k:'bin',n:{es:'Papelera',en:'Bin'},go:openBin}
+  {k:'mc',n:'Minecraft',go:openBlocks},{k:'bin',n:{es:'Papelera',en:'Bin'},go:openBin}
 ].map(a=>a.k&&typeof a.n==='string'?{...a,n:{es:a.n,en:a.n}}:a);
 /* íconos del dock con imagen (img/icons); los demás usan el dibujo */
-const IMGI={ae:'Adobe_After_Effects_CC_icon.svg.webp',ps:'Adobe_Photoshop_CC_icon.svg.webp',pr:'Adobe_Premiere_Pro_CC_icon.svg.webp',ai:'icono-software-adobe-illustrator_539007-181.avif',notes:'notes.png',photos:'photos.png',ig:'instagram.png',mail:'gmail.png',mc:'minecraft.png'};
+const IMGI={ae:'Adobe_After_Effects_CC_icon.svg.webp',ps:'Adobe_Photoshop_CC_icon.svg.webp',pr:'Adobe_Premiere_Pro_CC_icon.svg.webp',ai:'icono-software-adobe-illustrator_539007-181.avif',notes:'notes.png',photos:'photos.png',ig:'instagram.png',mail:'gmail.png',mc:'minecraft.png',bin:'papelera.png',bin2:'papelera.png'};
 function buildDock(){
   const d=$('#dock');d.innerHTML='';
   DOCK.forEach(a=>{if(a==='|'){const s=document.createElement('span');s.className='sep';d.appendChild(s);return}
