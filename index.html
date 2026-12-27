@@ -492,7 +492,7 @@ function markDock(){document.querySelectorAll('#dock .app').forEach(b=>b.classLi
 function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);
   document.querySelectorAll('#menubar .lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  Object.keys(wins).forEach(closeWin);buildDock()}
+  Object.keys(wins).forEach(closeWin);buildDock();tick()}
 document.querySelectorAll('#menubar .lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
 /* reloj */
