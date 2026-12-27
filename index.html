@@ -144,6 +144,7 @@ button{font:inherit;color:inherit}
 /* tamaños copiados de la referencia */
 .ico{width:120px;gap:5px}
 .ico .th{width:60px;height:auto;border-radius:2px;box-shadow:none;background:none}
+.ico .th.c45 img{aspect-ratio:4/5;object-fit:cover!important}
 .ico .th .fr{aspect-ratio:4/5;height:auto;object-position:50% 32%}
 .ico .th img{height:auto!important;object-fit:initial!important}
 .ico:hover .th{transform:scale(1.04)}
@@ -387,7 +388,7 @@ function buildDesk(){
   items();const desk=$('#desk');desk.innerHTML='';
   D.forEach(d=>{
     const el=document.createElement('div');el.className='ico';el.tabIndex=0;
-    el.innerHTML='<div class="th">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    el.innerHTML='<div class="th'+(COVER[d.t]?' c45':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
     d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
