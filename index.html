@@ -146,6 +146,7 @@ button{font:inherit;color:inherit}
 .ico .th{width:60px;height:auto;border-radius:2px;box-shadow:none;background:none}
 .ico .th.c45 img{aspect-ratio:4/5;object-fit:cover!important}
 .ico .th .fr{aspect-ratio:9/16;height:auto}
+.ico .th.wide,#desk.grid-m .ico .th.wide{width:107px}.ico .th.wide .fr{aspect-ratio:16/9}
 .ico .th img{height:auto!important;object-fit:initial!important}
 .ico:hover .th{transform:scale(1.04)}
 .ico span{font-size:13px;font-weight:700;letter-spacing:0;line-height:1.2;color:#fffefc;text-shadow:1px 1px 2px rgba(0,0,0,.5);padding:1px 3px}
@@ -323,6 +324,9 @@ P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Clip de prédica',en:'
 P.push({t:'BezaClub',cl:'BezaClub',s:{es:'Video inmobiliario',en:'Real estate video'},k:'Edición de video > Motion graphics > Color',ke:'Video editing > Motion graphics > Color',tools:['Pr'],imgs:[],vid:'img/bezaclub-01.mp4',at:5.35,ar:'9/16',y:2025,c:['#222','#888'],
   e:{es:['Año: 2025','Mi parte: todo, excepto la filmación'],en:['Year: 2025','My role: everything except filming']},
   d:{es:'Recorrido de una casa en venta, hecho para la productora BezaClub, en Estados Unidos.',en:'Tour of a house for sale, made for the production company BezaClub, in the United States.'}});
+P.push({t:'AIMAGEN',cl:'AIMAGEN',s:{es:'Video de lanzamiento',en:'Launch video'},k:'Filmación > Edición de video > Color',ke:'Filming > Video editing > Color',tools:['Pr'],imgs:[],vid:'img/aimagen-servicio-mujeres.mp4',at:26,ar:'16/9',y:2026,c:['#222','#888'],
+  e:{es:['Año: 2026','Mi parte: todo, incluida la cámara'],en:['Year: 2026','My role: everything, including camera']},
+  d:{es:'Video para el estreno del servicio de mujeres de AIMAGEN.',en:'Video for the launch of the AIMAGEN women\'s service.'}});
 
 /* ========= MOTOR ========= */
 let L=(localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en'));
@@ -394,7 +398,7 @@ function buildDesk(){
   items();const desk=$('#desk');desk.innerHTML='';
   D.forEach(d=>{
     const el=document.createElement('div');el.className='ico';el.tabIndex=0;
-    el.innerHTML='<div class="th'+(COVER[d.t]?' c45':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
+    el.innerHTML='<div class="th'+(COVER[d.t]?' c45':!d.folder&&P[d.i].vid&&ratio(P[d.i])>1.2?' wide':'')+'">'+(d.folder?thumb(P[cov(d)],cov(d)):thumb(P[d.i],d.i))+'</div><span>'+esc(d.t)+'</span>';
     d.el=el;desk.appendChild(el);
     let sx,sy,ox,oy,moved=false,down=false;
     el.addEventListener('pointerdown',e=>{
