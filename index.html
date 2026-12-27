@@ -144,6 +144,7 @@ button{font:inherit;color:inherit}
 /* tamaños copiados de la referencia */
 .ico{width:120px;gap:5px}
 .ico .th{width:60px;height:auto;border-radius:2px;box-shadow:none;background:none}
+.ico .th .fr{aspect-ratio:4/5;height:auto;object-position:50% 32%}
 .ico .th img{height:auto!important;object-fit:initial!important}
 .ico:hover .th{transform:scale(1.04)}
 .ico span{font-size:13px;font-weight:700;letter-spacing:0;line-height:1.2;color:#fffefc;text-shadow:1px 1px 2px rgba(0,0,0,.5);padding:1px 3px}
@@ -312,6 +313,9 @@ const P=[
 /* Videos: vid = archivo, at = segundo que se usa como portada */
 P.push({t:'Training Taylor Chile',cl:'RG Store',k:'Video para redes',ke:'Social media video',tools:['Pr'],imgs:[],vid:'img/rg-store-taylor.mp4',at:.1,ar:'9/16',y:2026,c:['#222','#888'],
   d:{es:'Video del Training Taylor Chile con Juan Lopera, para RG Store.',en:'Video of the Taylor Chile training with Juan Lopera, for RG Store.'}});
+P.push({t:'Jonathan Mendoza',cl:'Jonathan Mendoza',s:{es:'Clip de prédica',en:'Sermon clip'},k:'Edición de video > Color > Subtítulos',ke:'Video editing > Color > Subtitles',tools:['Pr'],imgs:[],vid:'img/jonathan-mendoza.mp4',at:22.5,ar:'9/16',y:2026,c:['#222','#888'],
+  e:{es:['Año: 2026','Mi parte: edición, color, subtítulos y cortes'],en:['Year: 2026','My role: editing, color, subtitles and cuts']},
+  d:{es:'Clip vertical de una prédica de Jonathan Mendoza, editado para redes sociales.',en:'Vertical clip of a sermon by Jonathan Mendoza, edited for social media.'}});
 
 /* ========= MOTOR ========= */
 let L=(localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en'));
@@ -353,7 +357,7 @@ function gallery(list){
   list.forEach(i=>{if(ratio(P[i])>=1){flush();rows.push([i])}else v.push(i)});flush();
   return rows.map(r=>'<div class="row">'+r.map(i=>pic(i,list.length>1)).join('')+'</div>').join('');
 }
-function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div></details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
+function infoWin(id,o){const t=T[L];return openWin(id,t.info+o.t,'<div class="inf"><div class="hd"><div class="th">'+o.th+'</div><div><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>'+(o.d?'<p class="ds">'+esc(o.d)+'</p>':'')+(o.r?'<details open><summary>'+t.det+'</summary>'+o.r.map(r=>'<div class="ty">'+r[0]+': '+r[1]+'</div>').join('')+'</details>':'')+(o.k?'<details open><summary>'+t.det+'</summary><div class="ty">'+t.type+esc(o.k)+'</div>'+(o.e||[]).map(x=>'<div class="ty">'+esc(x)+'</div>').join('')+'</details>':'')+'<details open><summary>'+t.prev+'</summary><div class="pv">'+o.b+'</div></details></div>',576,540)}
 const GD={
  "Futuro FC":{es:"Dirección de arte y gráficas para las redes de Futuro FC durante la temporada 2026 de Tercera A: previas, partidos en vivo, formaciones, resultados y campañas.",en:"Art direction and social graphics for Futuro FC during the 2026 Tercera A season: previews, live match posts, line-ups, results and campaigns."},
  "RG Music":{es:"Portada para Del sonido a la experiencia, la serie de video de RG Music.",en:"Cover for Del sonido a la experiencia, a video series by RG Music."},
@@ -421,7 +425,7 @@ function focus(el){el.style.zIndex=++zTop+3000}
 function closeWin(id){if(wins[id]){wins[id].remove();delete wins[id];markDock()}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const top=Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top.dataset.id)}});
 
-function openProject(i){const p=P[i];infoWin('p'+i,{t:p.t,s:p.cl,th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:gallery([i])})}
+function openProject(i){const p=P[i];infoWin('p'+i,{t:p.t,s:p.s?p.s[L]:p.cl,e:p.e&&p.e[L],th:thumb(p,i),d:p.d[L],k:L==='es'?p.k:p.ke,b:gallery([i])})}
 function openPhotos(){const t=T[L];infoWin('photos',{t:t.photos,s:t.photosS,th:icon('photos'),b:'<div class="empty">'+t.photosE+'</div>'})}
 function openNotes(tab='about'){
   const t=T[L],li=a=>'<ul>'+a.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>',tr=a=>L==='es'?a[0]:a[1]||a[0];
